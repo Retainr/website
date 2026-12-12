@@ -2,12 +2,6 @@
 name: Retainr changelog bot
 
 on:
-  push:
-    branches: [main]
-    paths-ignore:
-      - src/data/changelog.ts
-      - .github/workflows/**
-  schedule: weekly on monday
   workflow_dispatch:
 
 permissions:

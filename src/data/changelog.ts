@@ -12,9 +12,25 @@ export type ChangelogEntry = {
   };
 };
 
-export const changelogReviewedThrough = "b985f9529442c1864f7d0137683cf4e4404118cf";
+export const changelogReviewedThrough = "e1a1712115db1b1336216d5c3554958c6a97e3a9";
 
 export const changelogEntries: ChangelogEntry[] = [
+  {
+    date: "2026-12-12",
+    kind: "new",
+    title: "Useful client tools while the app is unavailable",
+    summary:
+      "Retainr now keeps practical freelancer resources available while sign-in and new workspaces are temporarily offline.",
+    details: [
+      "Use the Freelancer Desk to price work, start a client, or propose a monthly retainer with a ready-to-adapt script.",
+      "Copy a script or share a direct link to the exact conversation you need.",
+      "A dedicated status page explains the interruption, while free tools remain available without an account.",
+    ],
+    source: {
+      repository: "website",
+      commits: ["e1a1712115db1b1336216d5c3554958c6a97e3a9"],
+    },
+  },
   {
     date: "2026-09-04",
     kind: "improved",
