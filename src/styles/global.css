@@ -66,6 +66,21 @@ body.menu-open {
   overflow: hidden;
 }
 
+.app-outage {
+  background: #fff2ce;
+  color: #392d1d;
+  padding-block: 0.55rem;
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+.app-outage a {
+  color: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
 .skip-link {
   position: fixed;
   top: 12px;

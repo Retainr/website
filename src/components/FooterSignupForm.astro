@@ -1,7 +1,17 @@
 ---
-import { signupUrl } from "@/data/site";
+import { appUnavailable, signupUrl } from "@/data/site";
 ---
 
+{appUnavailable ? (
+  <div class="footer-signup-panel" data-footer-tools>
+    <div class="footer-signup-copy">
+      <span>Free tools</span>
+      <strong>Take something useful into your next client call.</strong>
+      <p>Build an onboarding checklist, shape an offer, or edit an image in your browser.</p>
+    </div>
+    <a class="button" href="/tools/">Explore free tools <span aria-hidden="true">↗</span></a>
+  </div>
+) : (
 <div class="footer-signup-panel">
   <div class="footer-signup-copy">
     <span>Free workspace</span>
@@ -34,3 +44,4 @@ import { signupUrl } from "@/data/site";
 
   <span class="footer-signup-note">Every feature included. No plans, seat fees, or Retainr transaction fees.</span>
 </div>
+)}

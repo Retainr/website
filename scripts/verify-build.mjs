@@ -11,6 +11,7 @@ const requiredFiles = [
   "CNAME",
   "404.html",
   "index.html",
+  "app-status/index.html",
   "licenses/lucide.txt",
   "llms.txt",
   "robots.txt",
@@ -99,6 +100,8 @@ const htmlFiles = allFiles.filter((file) => file.endsWith(".html"));
 let internalLinks = 0;
 let crispPages = 0;
 let footerSignupPages = 0;
+let footerToolsPages = 0;
+const outageActive = (await exists(path.join(dist, "index.html"))) && (await readFile(path.join(dist, "index.html"), "utf8")).includes('class="app-outage"');
 
 for (const file of htmlFiles) {
   const html = await readFile(file, "utf8");
@@ -125,7 +128,14 @@ for (const file of htmlFiles) {
       failures.add(`Contains expanded founder identity or personal LinkedIn promotion: ${relative}`);
     }
     const hasFooterSignup = /<form[^>]*class=["'][^"']*footer-signup-form[^"']*["'][^>]*action=["']https:\/\/app\.retainr\.io\/signup["'][^>]*method=["']get["'][^>]*>[\s\S]*?<input[^>]*type=["']email["'][^>]*name=["']email["']/i.test(html);
-    if (!hasFooterSignup) {
+    const hasFooterTools = /<div[^>]*data-footer-tools[^>]*>[\s\S]*?<a[^>]*href="\/tools\/"/.test(html);
+    if (outageActive) {
+      if (hasFooterSignup || !hasFooterTools) failures.add(`Missing outage footer tools or active signup form: ${relative}`);
+      if (/\bhref=["']https:\/\/app\.retainr\.io\/(?:signup|login)(?:[?#/"'])/i.test(html)) {
+        failures.add(`Active app entry point during outage: ${relative}`);
+      }
+      if (hasFooterTools) footerToolsPages += 1;
+    } else if (!hasFooterSignup) {
       failures.add(`Missing footer email signup path: ${relative}`);
     } else {
       footerSignupPages += 1;
@@ -264,19 +274,13 @@ const freeToolPages = [
 
 if (await exists(path.join(dist, "index.html"))) {
   const homepage = await readFile(path.join(dist, "index.html"), "utf8");
-  const kicker = homepage.match(/<rotating-kicker\b[^>]*>[\s\S]*?<\/rotating-kicker>/)?.[0] ?? "";
-  const messages = [...kicker.matchAll(/<span\b[^>]*data-rotating-kicker-text[^>]*>([\s\S]*?)<\/span>/g)];
-  if (messages.length < 2 || messages.filter(([tag]) => tag.includes('data-active="true"')).length !== 1) {
-    failures.add("Homepage rotation must render all messages with exactly one static fallback visible");
+  const scripts = [...homepage.matchAll(/<details\b[^>]*id="(desk-[a-z]+)"[^>]*>[\s\S]*?<\/details>/g)];
+  if (scripts.length !== 3 || new Set(scripts.map(([, id]) => id)).size !== scripts.length) {
+    failures.add("Freelancer Desk must render three individually linkable scripts");
   }
-  if (!/<span[^>]*class="visually-hidden"[^>]*>[^<]+<\/span>/.test(kicker)) {
-    failures.add("Homepage rotation is missing its stable screen-reader description");
-  }
-  if (!/<button[^>]*type="button"[^>]*data-rotation-toggle[^>]*aria-label="Pause rotating message"[^>]*disabled/.test(kicker)) {
-    failures.add("Homepage rotation must provide a labelled control disabled until enhancement runs");
-  }
-  if (!/<span[^>]*class="rotating-kicker-viewport"[^>]*aria-hidden="true"/.test(kicker)) {
-    failures.add("Homepage rotation must not repeatedly announce decorative message changes");
+  if (scripts.filter(([details]) => /<details\b[^>]*\sopen(?:[\s=>])/.test(details)).length !== 1 ||
+      scripts.some(([details]) => !/<summary[^>]*>[^<]+<\/summary>[\s\S]*?<blockquote[^>]*>[^<]+<\/blockquote>/.test(details))) {
+    failures.add("Freelancer Desk must expose one default script and let readers open every script without JavaScript");
   }
 }
 
@@ -310,6 +314,7 @@ const summary = {
   internalLinks,
   crispPages,
   footerSignupPages,
+  footerToolsPages,
   failures: [...failures],
 };
 

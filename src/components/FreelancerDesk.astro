@@ -1,0 +1,222 @@
+---
+const plays = [
+  {
+    id: "desk-offer",
+    label: "Price the work",
+    title: "Give the client a clear choice.",
+    example: "For [fee], I’ll deliver [outcome] by [date]. That includes [scope] and one round of revisions. If that fits, I’ll send the next steps.",
+    href: "/guides/agency-freelancing-skills-you-need-to-know/",
+    action: "Shape your offer",
+  },
+  {
+    id: "desk-kickoff",
+    label: "Kick off a client",
+    title: "Start with what you need.",
+    example: "Before we start, could you send [materials], confirm who signs off, and tell me what a good result looks like? I’ll use that to set our first milestone.",
+    href: "/tools/freelance-client-onboarding-checklist/",
+    action: "Build a kickoff checklist",
+  },
+  {
+    id: "desk-renewal",
+    label: "Pitch a retainer",
+    title: "Make the next month easy to picture.",
+    example: "We’ve delivered [result]. The next useful step is [priority]. I can handle [recurring scope] each month for [fee]. Want me to send a one-page plan?",
+    href: "/method/",
+    action: "Explore the Retainr Method",
+  },
+];
+---
+
+<section class="freelancer-intro" aria-labelledby="home-title">
+  <div class="container freelancer-intro-grid">
+    <div class="freelancer-headline">
+      <p class="desk-label">For independent freelancers</p>
+      <h1 id="home-title">The place for <em>freelancers</em> to be.</h1>
+      <p class="desk-summary">Shape your offer, get a new client started, and turn a good project into a longer relationship. Start with something you can use today.</p>
+      <div class="desk-entry">
+        <a class="desk-primary" href="/tools/">Explore free tools <span aria-hidden="true">↗</span></a>
+        <a class="desk-secondary" href="#method">See how Retainr works <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+
+    <div class="freelancer-desk" data-freelancer-desk>
+      <div class="desk-header">
+        <h2>The Freelancer Desk</h2>
+        <span>Client scripts</span>
+      </div>
+      <p class="desk-instruction">Pick the conversation you’re about to have.</p>
+      <div class="desk-plays">
+        {plays.map((play) => (
+          <details id={play.id} name="freelancer-desk" open={play.id === "desk-offer"}>
+            <summary>{play.label}</summary>
+            <div class="desk-play">
+              <h3>{play.title}</h3>
+              <blockquote>{play.example}</blockquote>
+              <div class="desk-actions">
+                <button type="button" data-copy-script hidden>Copy script</button>
+                <a href={play.href}>{play.action} <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </details>
+        ))}
+      </div>
+      <div class="desk-share">
+        <p>Know someone who could use this?</p>
+        <button type="button" data-share-script hidden>Share this script <span aria-hidden="true">↗</span></button>
+        <p class="desk-feedback" data-desk-feedback aria-live="polite"></p>
+        <input aria-label="Link to this script" type="url" readonly hidden data-share-fallback />
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const desk = document.querySelector<HTMLElement>("[data-freelancer-desk]");
+  const feedback = desk?.querySelector<HTMLElement>("[data-desk-feedback]");
+  const share = desk?.querySelector<HTMLButtonElement>("[data-share-script]");
+  const fallback = desk?.querySelector<HTMLInputElement>("[data-share-fallback]");
+  const showFeedback = (message: string) => {
+    if (feedback) feedback.textContent = message;
+  };
+
+  const openLinkedScript = () => {
+    const play = document.getElementById(window.location.hash.slice(1));
+    if (play instanceof HTMLDetailsElement && desk?.contains(play)) play.open = true;
+  };
+  openLinkedScript();
+  window.addEventListener("hashchange", openLinkedScript);
+
+  desk?.querySelectorAll<HTMLButtonElement>("[data-copy-script]").forEach((button) => {
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      const script = button.closest("details")?.querySelector("blockquote");
+      if (!script?.textContent) return;
+      try {
+        await navigator.clipboard.writeText(script.textContent.trim());
+        showFeedback("Script copied. Replace the brackets with your details.");
+      } catch {
+        showFeedback("Select the script text to copy it manually.");
+      }
+    });
+  });
+
+  if (share && fallback) {
+    share.hidden = false;
+    share.addEventListener("click", async () => {
+      const active = desk?.querySelector<HTMLDetailsElement>("details[open]");
+      const url = new URL(document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href ?? window.location.href);
+      url.hash = active?.id ?? "";
+      fallback.hidden = true;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "The Freelancer Desk by Retainr", url: url.href });
+          showFeedback("");
+          return;
+        } catch (error) {
+          if (error instanceof DOMException && error.name === "AbortError") return;
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(url.href);
+        showFeedback("Link copied. Send it to a freelancer.");
+      } catch {
+        fallback.value = url.href;
+        fallback.hidden = false;
+        fallback.focus();
+        fallback.select();
+        showFeedback("Copy the selected link to share it.");
+      }
+    });
+  }
+</script>
+
+<style>
+  .freelancer-intro {
+    --paper: #fff9ed;
+    --accent: #ff784e;
+    color: var(--paper);
+    border-bottom: 5px solid var(--accent);
+    background: radial-gradient(ellipse at 95% 14%, #353950 0, transparent 55%), #1b1e2b;
+  }
+
+  .freelancer-intro-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.17fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(2rem, 6vw, 6rem);
+    padding-block: clamp(3rem, 7vw, 7rem);
+  }
+
+  .desk-label, .desk-header span {
+    font: 700 0.76rem/1.4 ui-monospace, monospace;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+  }
+
+  .desk-label { color: var(--accent); margin: 0 0 1.1rem; }
+  .freelancer-headline h1 {
+    max-width: 11ch;
+    margin: 0;
+    color: inherit;
+    font-size: clamp(3.15rem, 6.6vw, 7rem);
+    line-height: 0.94;
+    letter-spacing: -0.085em;
+    text-wrap: balance;
+  }
+  .freelancer-headline h1 em {
+    color: var(--accent);
+    font-family: Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.065em;
+  }
+
+  .desk-summary { max-width: 39ch; color: #e5e0d9; font-size: clamp(1rem, 1.75vw, 1.24rem); margin: 1.55rem 0; }
+  .desk-entry, .desk-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.85rem 1.1rem; }
+
+  .desk-primary, .desk-secondary, .desk-actions button, .desk-share button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    font-weight: 800;
+  }
+  .desk-primary { padding: 0.65rem 0.95rem; background: var(--accent); color: #1b1e2b; }
+  .desk-primary:hover { background: #ffd540; }
+  .desk-secondary { color: var(--paper); text-decoration: underline; text-underline-offset: 0.22em; }
+
+  .freelancer-desk {
+    color: var(--ink);
+    background: repeating-linear-gradient(0deg, #1d213009 0 1px, transparent 1px 28px), var(--paper);
+    padding: clamp(1.1rem, 3.25vw, 2rem);
+    border: 2px solid var(--ink);
+    box-shadow: 9px 9px 0 var(--accent);
+    min-width: 0;
+  }
+  .desk-header { display: flex; flex-wrap: wrap; gap: 0.3rem 0.75rem; align-items: baseline; justify-content: space-between; }
+  .desk-header h2 { margin: 0; font-size: clamp(1.3rem, 2.5vw, 2.05rem); line-height: 1.07; letter-spacing: -0.055em; }
+  .desk-header span { color: #663421; }
+  .desk-instruction { margin: 0.55rem 0 1.05rem; font-size: 0.94rem; }
+  .desk-plays { border-bottom: 1px solid #1d21304d; }
+  details { border-top: 1px solid #1d21304d; scroll-margin-top: 9rem; }
+  summary { padding: 0.65rem 0.25rem; min-height: 44px; font-weight: 800; cursor: pointer; }
+  summary::marker { color: #a44124; }
+  summary:hover { color: #86351e; }
+  .desk-play { margin: 0 0 0.6rem; padding: 0.9rem 0.9rem 0.7rem; background: #fffdf7; border-left: 3px solid #a44124; }
+  .desk-play h3 { margin: 0; font-size: 1rem; }
+  blockquote { margin: 0.55rem 0; font-size: 0.94rem; }
+  .desk-actions { gap: 0.35rem 0.65rem; font-size: 0.85rem; }
+  .desk-actions a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; padding-block: 0.6rem; }
+  .desk-actions button, .desk-share button { padding: 0.2rem 0.55rem; color: inherit; border: 1px solid currentColor; background: transparent; cursor: pointer; font-size: 0.85rem; }
+  .desk-actions button:hover, .desk-share button:hover { background: #ffd540; }
+  .desk-share { margin-top: 0.7rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.65rem; }
+  .desk-share p { margin: 0; font-size: 0.85rem; }
+  .desk-share .desk-feedback { flex-basis: 100%; font-weight: 700; }
+  .desk-feedback:empty { display: none; }
+  .desk-share input { width: 100%; min-height: 44px; color: var(--ink); }
+  [hidden] { display: none !important; }
+
+  @media (max-width: 800px) {
+    .freelancer-intro-grid { grid-template-columns: minmax(0, 1fr); padding-right: 9px; }
+    .freelancer-headline h1 { max-width: 13ch; }
+  }
+</style>

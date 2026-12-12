@@ -1,8 +1,11 @@
 import { freeTools } from "@/data/freeTools";
 
-export const signupUrl = "https://app.retainr.io/signup";
-export const loginUrl = "https://app.retainr.io/login";
-export const signupLabel = "Start free forever";
+// Clear this after production sign-in and sign-up pass end-to-end checks.
+export const appUnavailable = true;
+export const appStatusPath = "/app-status/";
+export const signupUrl = appUnavailable ? appStatusPath : "https://app.retainr.io/signup";
+export const loginUrl = appUnavailable ? appStatusPath : "https://app.retainr.io/login";
+export const signupLabel = appUnavailable ? "App status" : "Start free forever";
 
 export const skillsGuide = {
   title: "High-Demand Freelance Skills You Need to Know",

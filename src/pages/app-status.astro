@@ -1,0 +1,38 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { appStatusPath, appUnavailable, loginUrl, signupUrl } from "@/data/site";
+---
+
+<BaseLayout
+  title="Retainr app status"
+  description="Check availability for the Retainr app, sign-in and new workspaces."
+  path={appStatusPath}
+  robots="noindex, follow"
+>
+  <section class="section" aria-labelledby="status-title">
+    <div class="container status-copy">
+      <h1 id="status-title">Retainr app status</h1>
+      {appUnavailable ? (
+        <>
+          <p><strong>The app is temporarily unavailable.</strong> That includes sign-in and new workspaces. We’re working on restoring access and will update this page when it’s back.</p>
+          <p>The public site and free tools are still available. You can build an onboarding checklist or edit a client image without an account.</p>
+          <a class="button" href="/tools/">Explore free tools</a>
+        </>
+      ) : (
+        <>
+          <p>The Retainr app is available.</p>
+          <div class="hero-actions">
+            <a class="button" href={loginUrl}>Log in</a>
+            <a class="button ghost" href={signupUrl}>Create a workspace</a>
+          </div>
+        </>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .status-copy { max-width: 48rem; }
+  h1 { font-size: clamp(2.5rem, 7vw, 5rem); line-height: 1; }
+  p { max-width: 55ch; }
+</style>

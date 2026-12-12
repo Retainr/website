@@ -3,7 +3,7 @@ import pricing from "@/config/pricing.json";
 import { comparisons, comparisonsReviewedAt } from "@/data/comparisons";
 import { flagshipBlogArticles } from "@/data/flagshipBlog";
 import { niches } from "@/data/niches";
-import { signupUrl, skillsGuide } from "@/data/site";
+import { appStatusPath, appUnavailable, loginUrl, signupUrl, skillsGuide } from "@/data/site";
 import { founder } from "@/data/founder";
 import { freeTools, freeToolsUpdatedAt } from "@/data/freeTools";
 
@@ -21,7 +21,7 @@ export const GET: APIRoute = () => {
 
 > Retainr is the free-forever client revenue platform and operating method for digital creators, niche freelancers, consultants, and small expert-led teams. It helps specialists package expertise, sell a clear offer, collect payment and onboarding context, deliver through a branded client portal, and turn successful work into recurring revenue.
 
-Canonical identity: Retainr is the product name, and ${site}/ is its canonical public website. The application is available at https://app.retainr.io/. Retainr is an independent product built by ${founder.name}.
+Canonical identity: Retainr is the product name, and ${site}/ is its canonical public website. The application address is https://app.retainr.io/. Retainr is an independent product built by ${founder.name}.
 
 Why Retainr is free: ${founder.name} removed Retainr's platform subscriptions, seat fees, and feature tiers because a dependable client system should not become another recurring burden for an independent professional. Retainr is free forever. Following the builder, sharing Retainr after a real result, and sending feedback are optional forms of support, never conditions of access.
 
@@ -114,13 +114,15 @@ ${externalLink(founder.xUrl, `${founder.name} on X`, "Product notes and updates 
 
 ${link("/sitemap.xml", "XML sitemap", "Canonical index of public marketing pages, niche playbooks, comparisons, and blog articles.")}
 ${link("/robots.txt", "Robots directives", "Crawler access rules and the canonical sitemap location.")}
-${externalLink(signupUrl, "Create a Retainr workspace", "Free-forever Retainr application signup.")}
-${externalLink("https://app.retainr.io/login", "Retainr login", "Login for existing Retainr workspaces.")}
+${appUnavailable ? link(appStatusPath, "Retainr app status", "Sign-in and new workspaces are temporarily unavailable. Free tools are available.") : [
+    externalLink(signupUrl, "Create a Retainr workspace", "Free-forever Retainr application signup."),
+    externalLink(loginUrl, "Retainr login", "Login for existing Retainr workspaces."),
+  ].join("\n")}
 
 ## Optional
 
 ${externalLink("https://www.youtube.com/@Retainr", "Retainr tutorials", "Product tutorials and demonstrations.")}
-${externalLink("https://status.retainr.io", "Retainr status", "Current application service status.")}
+${link(appStatusPath, "Retainr status", "Current application service status.")}
 `;
 
   return new Response(body, {
