@@ -15,9 +15,25 @@ export type ChangelogEntry = {
 export const changelogEntryId = (entry: ChangelogEntry) =>
   `release-${entry.date}-${entry.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
 
-export const changelogReviewedThrough = "e1a1712115db1b1336216d5c3554958c6a97e3a9";
+export const changelogReviewedThrough = "8973a58541fd0338478e1022ad26d415ecb2f6e1";
 
 export const changelogEntries: ChangelogEntry[] = [
+  {
+    date: "2026-12-13",
+    kind: "new",
+    title: "A permanent Freelancer Desk and release feed",
+    summary:
+      "Retainr now gives its practical client scripts a dedicated, shareable home and makes verified updates easier to follow.",
+    details: [
+      "Open a permanent no-signup page for pricing, kickoff, and retainer conversations instead of finding the scripts through the app status page.",
+      "Share a direct link to the exact client conversation, with clearer guidance about adapting the promise and recording the final agreement.",
+      "Follow the changelog through a new RSS feed without relying on a social network or repeated site visits.",
+    ],
+    source: {
+      repository: "website",
+      commits: ["8973a58541fd0338478e1022ad26d415ecb2f6e1"],
+    },
+  },
   {
     date: "2026-12-12",
     kind: "new",
