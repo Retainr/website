@@ -1,4 +1,4 @@
-export type FreeToolKind = "workbook" | "image-editor" | "checklist";
+export type FreeToolKind = "script-desk" | "workbook" | "image-editor" | "checklist";
 
 export type FreeTool = {
   kind: FreeToolKind;
@@ -13,9 +13,22 @@ export type FreeTool = {
   format: string;
 };
 
-export const freeToolsUpdatedAt = "2026-08-30";
+export const freeToolsUpdatedAt = "2026-12-13";
 
 export const freeTools: FreeTool[] = [
+  {
+    kind: "script-desk",
+    path: "/tools/freelancer-desk/",
+    name: "Free Freelancer Client Script Desk",
+    shortName: "Freelancer Client Script Desk",
+    description:
+      "Adapt ready-to-copy scripts for pricing a project, starting a client, and proposing a monthly retainer, then share the exact conversation you need.",
+    audience: "Freelancers, consultants, coaches, and independent specialists preparing a client conversation.",
+    whenToUse: "Before sending a price, beginning a project, or suggesting the next month of work.",
+    action: "Open the script desk",
+    highlights: ["Three client conversations", "Copy in one click", "Direct links to each script"],
+    format: "Interactive script tool",
+  },
   {
     kind: "checklist",
     path: "/tools/freelance-client-onboarding-checklist/",

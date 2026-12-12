@@ -53,6 +53,7 @@ ${link("/method/", "The Retainr Method", "Step-by-step method for productizing, 
 ${link("/features/", "Retainr features", "Packages, payments, onboarding, client portals, projects, tasks, files, support, automation, mobile access, and white-label delivery.")}
 ${link("/pricing/", "Retainr free-forever access", "Authoritative access details, included features, payment-fee clarification, and Magic Prospections development status.")}
 ${link("/changelog/", "Retainr changelog", "Verified, concise notes about shipped product, mobile app, website, reliability, and accessibility improvements.")}
+${link("/changelog.xml", "Retainr changelog RSS feed", "Machine-readable release feed for following or syndicating verified Retainr updates.")}
 ${link("/productize/", "Productize specialist services", "How to turn expertise into clear starter, core, and recurring offers.")}
 ${link("/client-onboarding/", "Client onboarding", "How to collect payment, context, files, responsibilities, and expectations without fragmented email follow-up.")}
 ${link("/client-portal-client-management-software/", "White-label client portal", "How to run the client relationship from purchase through delivery, support, and renewal in one branded workspace.")}

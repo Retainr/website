@@ -20,9 +20,11 @@ const requiredFiles = [
   "niches/index.html",
   "pricing/index.html",
   "changelog/index.html",
+  "changelog.xml",
   "mobile-app/index.html",
   "open-source-solution-for-freelancers-agencies/index.html",
   "tools/index.html",
+  "tools/freelancer-desk/index.html",
   "tools/image-editor/index.html",
   "tools/freelance-client-onboarding-checklist/index.html",
   "guides/agency-freelancing-skills-you-need-to-know/index.html",
@@ -206,6 +208,7 @@ if (await exists(path.join(dist, "sitemap.xml"))) {
     "/niches/",
     "/blog/",
     "/tools/",
+    "/tools/freelancer-desk/",
     "/tools/image-editor/",
     "/tools/freelance-client-onboarding-checklist/",
     "/guides/agency-freelancing-skills-you-need-to-know/",
@@ -243,6 +246,9 @@ if (await exists(path.join(dist, "llms.txt"))) {
       failures.add(`llms.txt is missing the canonical route: ${route}`);
     }
   }
+  if (!llms.includes(`](${productionOrigin}/changelog.xml)`)) {
+    failures.add("llms.txt is missing the changelog RSS feed");
+  }
   for (const route of [
     "/tools/image-editor/",
     "/tools/freelance-client-onboarding-checklist/",
@@ -267,6 +273,7 @@ if (await exists(path.join(dist, "llms.txt"))) {
 
 const freeToolPages = [
   "tools/index.html",
+  "tools/freelancer-desk/index.html",
   "tools/image-editor/index.html",
   "tools/freelance-client-onboarding-checklist/index.html",
   "guides/agency-freelancing-skills-you-need-to-know/index.html",
@@ -281,6 +288,13 @@ if (await exists(path.join(dist, "index.html"))) {
   if (scripts.filter(([details]) => /<details\b[^>]*\sopen(?:[\s=>])/.test(details)).length !== 1 ||
       scripts.some(([details]) => !/<summary[^>]*>[^<]+<\/summary>[\s\S]*?<blockquote[^>]*>[^<]+<\/blockquote>/.test(details))) {
     failures.add("Freelancer Desk must expose one default script and let readers open every script without JavaScript");
+  }
+}
+
+if (await exists(path.join(dist, "changelog.xml"))) {
+  const feed = await readFile(path.join(dist, "changelog.xml"), "utf8");
+  if (!feed.includes("<rss version=\"2.0\">") || !feed.includes("https://www.retainr.io/changelog/#release-")) {
+    failures.add("Changelog RSS feed is missing its RSS root or permanent release links");
   }
 }
 

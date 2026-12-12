@@ -4,11 +4,12 @@ import { comparisons, comparisonsReviewedAt } from "@/data/comparisons";
 import { pages } from "@/data/pages";
 import { niches } from "@/data/niches";
 import { freeTools, freeToolsUpdatedAt } from "@/data/freeTools";
+import { changelogEntries } from "@/data/changelog";
 
 const site = "https://www.retainr.io";
 
-const siteUpdatedAt = "2026-09-04";
-const changelogUpdatedAt = "2026-09-04";
+const siteUpdatedAt = "2026-12-13";
+const changelogUpdatedAt = changelogEntries[0]?.date ?? siteUpdatedAt;
 
 const entries = new Map<string, string>([
   ["/", siteUpdatedAt],

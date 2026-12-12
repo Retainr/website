@@ -37,6 +37,14 @@ const { tool, compact = false } = Astro.props;
         <span><i></i> First milestone</span>
       </div>
     )}
+    {tool.kind === "script-desk" && (
+      <div class="free-tool-script-preview" aria-hidden="true">
+        <strong>THE FREELANCER DESK</strong>
+        <span>Price the work</span>
+        <span>Kick off a client</span>
+        <span>Pitch a retainer</span>
+      </div>
+    )}
     <span class="free-tool-format">{tool.format}</span>
   </a>
   <div class="free-tool-card-copy">

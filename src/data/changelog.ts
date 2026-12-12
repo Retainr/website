@@ -12,6 +12,9 @@ export type ChangelogEntry = {
   };
 };
 
+export const changelogEntryId = (entry: ChangelogEntry) =>
+  `release-${entry.date}-${entry.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
+
 export const changelogReviewedThrough = "e1a1712115db1b1336216d5c3554958c6a97e3a9";
 
 export const changelogEntries: ChangelogEntry[] = [

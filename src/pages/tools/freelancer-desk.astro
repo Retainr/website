@@ -1,0 +1,111 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import CtaBand from "@/components/CtaBand.astro";
+import FreelancerDesk from "@/components/FreelancerDesk.astro";
+import ShareBar from "@/components/ShareBar.astro";
+
+const path = "/tools/freelancer-desk/";
+const title = "Free Freelancer Client Scripts | Retainr Freelancer Desk";
+const description = "Adapt and copy practical scripts for pricing freelance work, kicking off a client, and proposing a monthly retainer. Free, with no signup.";
+const site = Astro.site ?? "https://www.retainr.io";
+const faqs = [
+  {
+    question: "Do I need a Retainr account to use the Freelancer Desk?",
+    answer: "No. The scripts, copy action, and direct links are available without an account or email address.",
+  },
+  {
+    question: "Can I send these scripts exactly as written?",
+    answer: "Replace every bracketed prompt with the real outcome, scope, date, fee, materials, decision-maker, or next priority for that client.",
+  },
+  {
+    question: "Are these scripts contracts or legal advice?",
+    answer: "No. They help you open a clear client conversation. Use an appropriate written agreement for the final scope, payment terms, responsibilities, and legal conditions.",
+  },
+];
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      name: "Retainr Freelancer Desk",
+      description,
+      url: new URL(path, site).toString(),
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Any modern web browser",
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: { "@type": "Answer", text: faq.answer },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} path={path}>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)}></script>
+
+  <FreelancerDesk />
+
+  <section id="method" class="section ice" aria-labelledby="desk-method-title">
+    <div class="container tool-explanation-grid">
+      <div>
+        <span class="eyebrow">Use the words, keep the judgement</span>
+        <h2 id="desk-method-title">A clear client message in three passes.</h2>
+      </div>
+      <ol class="tool-step-list">
+        <li><span>01</span><div><strong>Choose the real moment</strong><p>Price the work, prepare the kickoff, or suggest the next month. Do not combine all three into one message.</p></div></li>
+        <li><span>02</span><div><strong>Replace every bracket</strong><p>Name the real outcome, scope, deadline, fee, materials, decision-maker, or next priority.</p></div></li>
+        <li><span>03</span><div><strong>Check the promise</strong><p>Make sure the message matches what you can deliver, then put the final agreement and payment terms in writing.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="desk-boundaries-title">
+    <div class="container free-tools-principles-grid">
+      <div>
+        <span class="eyebrow">Useful boundaries</span>
+        <h2 id="desk-boundaries-title">Short enough to send. Specific enough to trust.</h2>
+      </div>
+      <div class="free-tools-principle-list">
+        <article><strong>Keep it personal</strong><p>Use the client’s language and the outcome they actually asked for.</p></article>
+        <article><strong>Keep it concrete</strong><p>Replace vague promises with a scope, decision, date, or next step.</p></article>
+        <article><strong>Keep the agreement separate</strong><p>A useful message starts the conversation. It does not replace a contract.</p></article>
+        <article><strong>Keep the next step small</strong><p>Ask for one clear decision instead of adding a long sales sequence.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ice free-tools-faq" aria-labelledby="desk-faq-title">
+    <div class="container faq-layout">
+      <div class="section-heading">
+        <span class="eyebrow">Freelancer Desk FAQ</span>
+        <h2 id="desk-faq-title">Access, adaptation, and limits.</h2>
+      </div>
+      <div class="faq-list">
+        {faqs.map((faq) => (
+          <details>
+            <summary>{faq.question}</summary>
+            <p>{faq.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section free-tools-share-section">
+    <div class="container">
+      <ShareBar title="The Retainr Freelancer Desk" description={description} path={path} surface="freelancer-desk" />
+    </div>
+  </section>
+
+  <CtaBand
+    title="When a good conversation becomes a repeatable client system"
+    text="Retainr connects the offer, onboarding, files, delivery, support, and recurring plan in one branded workspace. Every feature remains free forever."
+  />
+</BaseLayout>

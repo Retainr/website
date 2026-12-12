@@ -7157,6 +7157,7 @@ body {
 
 .free-tool-card-image-editor .free-tool-visual { background: var(--ice); }
 .free-tool-card-workbook .free-tool-visual { background: var(--orange); }
+.free-tool-card-script-desk .free-tool-visual { background: var(--yellow); }
 
 .free-tool-card-workbook .free-tool-visual > img {
   width: min(210px, 78%);
@@ -7266,6 +7267,32 @@ body {
 }
 
 .free-tool-checklist-preview span:last-child i { background: var(--white); }
+
+.free-tool-script-preview {
+  display: grid;
+  width: min(285px, 100%);
+  gap: 0;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--white);
+  box-shadow: 7px 7px 0 var(--orange);
+  transform: rotate(1deg);
+}
+
+.free-tool-script-preview strong {
+  padding: 16px 18px;
+  border-bottom: 2px solid var(--ink);
+  font-size: 0.76rem;
+}
+
+.free-tool-script-preview span {
+  padding: 12px 18px;
+  border-bottom: 1px solid rgba(29, 33, 48, 0.24);
+  font-size: 0.8rem;
+  font-weight: 850;
+}
+
+.free-tool-script-preview span:last-child { border-bottom: 0; }
 
 .free-tool-card-copy {
   display: flex;
@@ -7811,11 +7838,6 @@ body {
 
   .free-tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
-  .free-tools-grid > :last-child {
-    grid-column: 1 / -1;
-    width: min(560px, 100%);
-  }
-
   .checklist-hero-sheet { width: min(520px, calc(100% - 18px)); }
 
   .checklist-builder-panel {
@@ -7843,11 +7865,6 @@ body {
 
   .free-tools-hero-copy { padding-left: 18px; }
   .free-tools-grid { grid-template-columns: 1fr; }
-
-  .free-tools-grid > :last-child {
-    grid-column: auto;
-    width: 100%;
-  }
 
   .free-tool-card,
   .free-tool-card-compact { grid-template-rows: 220px minmax(0, 1fr); }
