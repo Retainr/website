@@ -1,0 +1,456 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import CtaBand from "@/components/CtaBand.astro";
+import ShareBar from "@/components/ShareBar.astro";
+
+const path = "/tools/client-workflow-blueprint/";
+const title = "Free Client Workflow Blueprint Generator | Retainr";
+const description = "Turn one freelance engagement into a clear offer, kickoff, delivery rhythm, decision gates, and continuation plan. Generate, copy, download, or print it free in your browser.";
+const site = Astro.site ?? "https://www.retainr.io";
+
+const blueprintData = {
+  work: {
+    strategy: {
+      label: "Strategy or consulting",
+      mechanism: "a focused diagnosis and recommendation",
+      inputs: "existing evidence, constraints, prior attempts, and the decision that must be made",
+      proof: "a prioritised recommendation with assumptions and trade-offs made explicit",
+    },
+    design: {
+      label: "Design or creative",
+      mechanism: "a brief-led concept and production process",
+      inputs: "the audience, message, existing assets, usage rights, references, and final approver",
+      proof: "an approved direction shown in the real channel or format where it will be used",
+    },
+    build: {
+      label: "Technical build or implementation",
+      mechanism: "a small, testable implementation path",
+      inputs: "the current system, access boundaries, constraints, acceptance criteria, and deployment owner",
+      proof: "a working slice tested against the agreed acceptance criteria",
+    },
+    growth: {
+      label: "Growth or marketing",
+      mechanism: "a measured experiment and learning loop",
+      inputs: "the offer, audience, baseline, conversion definition, channels, and prohibited claims",
+      proof: "a documented change against the baseline, including what did not improve",
+    },
+    operations: {
+      label: "Operations or fractional support",
+      mechanism: "a visible operating rhythm with clear ownership",
+      inputs: "the current process, recurring friction, owners, service levels, and escalation path",
+      proof: "a repeatable workflow with an owner, definition of done, and review signal",
+    },
+  },
+  model: {
+    diagnostic: {
+      label: "Paid diagnostic",
+      boundary: "one evidence review, one working session, and one decision-ready recommendation",
+      close: "The engagement ends when the recommendation and next decision are recorded.",
+    },
+    sprint: {
+      label: "Focused sprint",
+      boundary: "one tightly defined outcome, a fixed working window, and one review round",
+      close: "New requests enter a later sprint unless they replace an agreed item.",
+    },
+    project: {
+      label: "Defined project",
+      boundary: "the named deliverables, milestones, dependencies, and approval rounds in the agreement",
+      close: "The project closes after final acceptance and handoff of the agreed deliverables.",
+    },
+    recurring: {
+      label: "Recurring service",
+      boundary: "a monthly priority, reserved capacity, a request rule, and a review before renewal",
+      close: "Unused capacity and out-of-scope work follow the written plan rather than becoming an informal promise.",
+    },
+  },
+  cadence: {
+    async: {
+      label: "Async weekly update",
+      rhythm: "Every week: progress, evidence, blocked decisions, and the next useful action in one written update.",
+    },
+    weekly: {
+      label: "Weekly working review",
+      rhythm: "Before each weekly review: share evidence and open decisions. During it: decide, do not merely report.",
+    },
+    fortnightly: {
+      label: "Fortnightly decision review",
+      rhythm: "Work asynchronously, then use a fortnightly review to accept evidence, resolve trade-offs, and reset priorities.",
+    },
+    monthly: {
+      label: "Monthly outcome review",
+      rhythm: "Track work continuously, then use a monthly review to compare the result with the baseline and choose the next outcome.",
+    },
+  },
+  continuation: {
+    optimise: {
+      label: "Optimise the result",
+      rule: "Continue only when the first result exists and there is a measurable bottleneck worth improving.",
+      proposal: "The next useful engagement is an optimisation cycle around the strongest remaining constraint.",
+    },
+    maintain: {
+      label: "Maintain reliability",
+      rule: "Continue only when ongoing monitoring, upkeep, or response capacity protects value already created.",
+      proposal: "The next useful engagement is a maintenance rhythm with a defined service level and review date.",
+    },
+    phase: {
+      label: "Deliver the next phase",
+      rule: "Continue only when the current phase is accepted and the next dependency has become clear.",
+      proposal: "The next useful engagement is a separately scoped phase with its own outcome and acceptance test.",
+    },
+    support: {
+      label: "Provide ongoing advisory support",
+      rule: "Continue only when recurring decisions benefit from retained context and predictable expert access.",
+      proposal: "The next useful engagement is a recurring advisory plan with a decision cadence and explicit access boundary.",
+    },
+  },
+};
+
+const defaults = {
+  audience: "a growing service business",
+  outcome: "turn more qualified enquiries into clear next steps",
+  deliverable: "a prioritised action plan",
+  work: "strategy",
+  model: "sprint",
+  cadence: "weekly",
+  continuation: "optimise",
+};
+
+const defaultWork = blueprintData.work.strategy;
+const defaultModel = blueprintData.model.sprint;
+const defaultCadence = blueprintData.cadence.weekly;
+const defaultContinuation = blueprintData.continuation.optimise;
+
+const faqs = [
+  {
+    question: "What is a client workflow blueprint?",
+    answer: "It is a compact operating plan for one engagement. It connects the outcome you sell with the inputs, delivery rhythm, approval decisions, scope boundary, proof of progress, and honest reason for any follow-on work.",
+  },
+  {
+    question: "Does this tool use or upload client data?",
+    answer: "No. The generator runs in your browser and does not submit the text or choices to Retainr. Use a client category rather than a real name, and add confidential details later inside an approved system.",
+  },
+  {
+    question: "Is the generated blueprint a contract?",
+    answer: "No. It is an operational starting point. Your contract, statement of work, privacy terms, security controls, and professional obligations still need proper review.",
+  },
+  {
+    question: "Why include continuation before the project starts?",
+    answer: "A continuation rule prevents a forced retainer pitch at the end. It makes follow-on work conditional on evidence, a remaining problem, and a new decision by the client.",
+  },
+  {
+    question: "Can I use the blueprint without Retainr?",
+    answer: "Yes. Copy, download, or print it and use it in your existing workflow. Retainr becomes relevant only when you want the offer, onboarding, delivery, files, support, and recurring work in one client-facing system.",
+  },
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": new URL(`${path}#tool`, site).toString(),
+      name: "Retainr Client Workflow Blueprint Generator",
+      description,
+      url: new URL(path, site).toString(),
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Any operating system with a modern web browser",
+      browserRequirements: "JavaScript and a modern browser for interactive generation, copying, downloading, and printing",
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
+      featureList: [
+        "Outcome and scope framing",
+        "Kickoff input plan",
+        "Delivery cadence",
+        "Decision gates",
+        "Evidence and continuation rules",
+        "Copy, plain-text download, and print",
+      ],
+      audience: { "@type": "Audience", audienceType: "Freelancers, consultants, agencies, creators, and independent specialists" },
+      creator: { "@id": "https://www.retainr.io/#pierre-henry" },
+      isPartOf: { "@id": "https://www.retainr.io/#website" },
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: { "@type": "Answer", text: faq.answer },
+      })),
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Retainr", item: new URL("/", site).toString() },
+        { "@type": "ListItem", position: 2, name: "Free Tools", item: new URL("/tools/", site).toString() },
+        { "@type": "ListItem", position: 3, name: "Client Workflow Blueprint", item: new URL(path, site).toString() },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} path={path}>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)}></script>
+  <script is:inline id="blueprint-data" type="application/json" set:html={JSON.stringify(blueprintData)}></script>
+
+  <section class="tool-detail-hero blueprint-hero">
+    <div class="container tool-detail-hero-grid">
+      <div class="tool-detail-copy">
+        <nav class="tool-breadcrumb" aria-label="Breadcrumb"><a href="/tools/">Free Tools</a><span>/</span><span>Client Workflow Blueprint</span></nav>
+        <span class="eyebrow">Free browser tool · No signup</span>
+        <h1>Design the whole client engagement before it fragments.</h1>
+        <p>Turn one outcome into an offer boundary, kickoff plan, delivery rhythm, decision gates, proof loop, and honest continuation path.</p>
+        <ul class="tool-trust-list" aria-label="Tool access details">
+          <li>Runs locally</li>
+          <li>No email gate</li>
+          <li>Portable output</li>
+        </ul>
+      </div>
+      <div class="blueprint-hero-map" aria-hidden="true">
+        <span>01 · PROMISE</span><i></i><span>02 · KICKOFF</span><i></i><span>03 · DELIVER</span><i></i><span>04 · DECIDE</span><i></i><span>05 · CONTINUE</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="blueprint-generator-section" aria-labelledby="blueprint-generator-title">
+    <div class="container blueprint-generator" data-blueprint-generator>
+      <div class="blueprint-builder-panel">
+        <div class="checklist-builder-heading">
+          <span class="editor-step">01</span>
+          <div><h2 id="blueprint-generator-title">Describe the engagement</h2><p>Use categories, not confidential client information.</p></div>
+        </div>
+        <label><span>Who you help</span><input type="text" maxlength="90" value={defaults.audience} data-blueprint-audience /></label>
+        <label><span>Outcome they need</span><textarea rows="2" maxlength="160" data-blueprint-outcome>{defaults.outcome}</textarea></label>
+        <label><span>First useful deliverable</span><input type="text" maxlength="120" value={defaults.deliverable} data-blueprint-deliverable /></label>
+        <div class="blueprint-choice-grid">
+          <label><span>Type of work</span><select data-blueprint-work>{Object.entries(blueprintData.work).map(([value, item]) => <option value={value}>{item.label}</option>)}</select></label>
+          <label><span>Engagement shape</span><select data-blueprint-model>{Object.entries(blueprintData.model).map(([value, item]) => <option value={value} selected={value === defaults.model}>{item.label}</option>)}</select></label>
+          <label><span>Client rhythm</span><select data-blueprint-cadence>{Object.entries(blueprintData.cadence).map(([value, item]) => <option value={value} selected={value === defaults.cadence}>{item.label}</option>)}</select></label>
+          <label><span>Possible next value</span><select data-blueprint-continuation>{Object.entries(blueprintData.continuation).map(([value, item]) => <option value={value}>{item.label}</option>)}</select></label>
+        </div>
+        <div class="checklist-privacy-note">
+          <strong>Private by design.</strong>
+          <p>Your entries stay in this page. Avoid real names, passwords, personal information, and confidential project details.</p>
+        </div>
+      </div>
+
+      <div class="blueprint-output-panel">
+        <div class="checklist-output-heading">
+          <span class="editor-step">02</span>
+          <div><h2>Your engagement operating system</h2><p data-blueprint-summary>{defaultWork.label} · {defaultModel.label}</p></div>
+        </div>
+        <div class="blueprint-output" data-blueprint-output aria-live="polite">
+          <article><small>01 · Promise</small><h3>Sell the decision, not the activity</h3><p data-blueprint-promise>Help {defaults.audience} {defaults.outcome} through {defaultWork.mechanism}. The first useful deliverable is {defaults.deliverable}.</p></article>
+          <article><small>02 · Boundary</small><h3>Make “done” visible</h3><p data-blueprint-boundary>Included: {defaultModel.boundary}. {defaultModel.close}</p></article>
+          <article><small>03 · Kickoff</small><h3>Request only what changes the work</h3><p data-blueprint-kickoff>Collect {defaultWork.inputs}. Name the client approver, delivery owner, first milestone, and response window.</p></article>
+          <article><small>04 · Delivery loop</small><h3>Turn updates into decisions</h3><p data-blueprint-delivery>{defaultCadence.rhythm} Pause at each gate until the client accepts, changes, or stops the next step.</p></article>
+          <article><small>05 · Evidence</small><h3>Prove progress before expanding scope</h3><p data-blueprint-evidence>Use {defaultWork.proof} as the review evidence. Record the baseline, what changed, what remains uncertain, and the next decision.</p></article>
+          <article class="blueprint-continuation-card"><small>06 · Continuation rule</small><h3>Earn the next engagement</h3><p data-blueprint-next>{defaultContinuation.rule} {defaultContinuation.proposal}</p></article>
+        </div>
+        <div class="checklist-actions" aria-label="Blueprint export actions">
+          <button class="button yellow" type="button" data-blueprint-copy>Copy blueprint</button>
+          <button class="button ghost" type="button" data-blueprint-download>Download .txt</button>
+          <button class="button ghost" type="button" data-blueprint-print>Print</button>
+          <button class="button ghost" type="button" data-blueprint-reset>Reset</button>
+        </div>
+        <p class="checklist-status" data-blueprint-status aria-live="polite">Edit any input. The blueprint updates as you type.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tool-explanation-section" aria-labelledby="blueprint-purpose">
+    <div class="container tool-explanation-grid">
+      <div>
+        <span class="eyebrow">The underlying idea</span>
+        <h2 id="blueprint-purpose">Treat an engagement as a decision system.</h2>
+        <p>Most client workflows document tasks but lose the logic connecting them. This blueprint starts with the client outcome, makes proof and approval visible, and permits continuation only when evidence creates a worthwhile next decision.</p>
+      </div>
+      <div class="tool-context-cards">
+        <article><strong>One promise</strong><p>Describe the change and first useful evidence without hiding behind a list of activities.</p></article>
+        <article><strong>Three gates</strong><p>Do not pass kickoff, delivery, or continuation until the relevant owner makes the next decision.</p></article>
+        <article><strong>No forced retainer</strong><p>Recurring work is proposed only when continuity protects or compounds a result the client can see.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ice tool-steps-section" aria-labelledby="blueprint-steps">
+    <div class="container">
+      <div class="section-heading"><span class="eyebrow">A small operating protocol</span><h2 id="blueprint-steps">Run it as six connected decisions.</h2></div>
+      <ol class="tool-step-list">
+        <li><span>01</span><div><strong>Agree the outcome</strong><p>The client recognises the change they are buying and the first deliverable that will make progress visible.</p></div></li>
+        <li><span>02</span><div><strong>Freeze the boundary</strong><p>Every new request either replaces an agreed item, enters a later phase, or receives a separate scope.</p></div></li>
+        <li><span>03</span><div><strong>Start with minimum viable context</strong><p>Request only evidence and access required for the first milestone, then ask for more when a real decision requires it.</p></div></li>
+        <li><span>04</span><div><strong>Use cadence to decide</strong><p>Updates show evidence before meetings. Synchronous time resolves trade-offs instead of repeating status.</p></div></li>
+        <li><span>05</span><div><strong>Compare proof with the baseline</strong><p>Record what changed, what did not, and what remains uncertain before claiming progress.</p></div></li>
+        <li><span>06</span><div><strong>Earn continuation</strong><p>Offer the next engagement only when the result, remaining constraint, and next outcome are explicit.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section tool-related-section" aria-labelledby="blueprint-related-title">
+    <div class="container">
+      <div class="section-heading"><span class="eyebrow">Put it to work</span><h2 id="blueprint-related-title">Use the blueprint before, during, and after the sale.</h2></div>
+      <div class="tool-related-links">
+        <a href="/tools/freelancer-desk/#desk-pricing"><span>Start the conversation</span><strong>Adapt the pricing script</strong><small>Freelancer Desk →</small></a>
+        <a href="/tools/freelance-client-onboarding-checklist/"><span>Prepare the kickoff</span><strong>Generate the detailed checklist</strong><small>Free browser tool →</small></a>
+        <a href="/client-onboarding/"><span>Build the system</span><strong>Connect the client journey</strong><small>Client onboarding with Retainr →</small></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ice tool-faq-section" aria-labelledby="blueprint-faq-title">
+    <div class="container faq-layout">
+      <div class="section-heading"><span class="eyebrow">Blueprint FAQ</span><h2 id="blueprint-faq-title">What it creates, what stays private, and where it stops.</h2></div>
+      <div class="faq-list">{faqs.map((faq) => <details><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div>
+    </div>
+  </section>
+
+  <section class="section tool-share-section"><div class="container"><ShareBar title="Free Client Workflow Blueprint Generator" description={description} path={path} surface="client-workflow-blueprint" /></div></section>
+
+  <CtaBand title="Turn the blueprint into a client-facing system" text="Retainr connects the offer, payment, onboarding, files, delivery, support, and recurring plan in one branded workspace. Every feature remains free forever." />
+</BaseLayout>
+
+<script>
+  type WorkOption = { label: string; mechanism: string; inputs: string; proof: string };
+  type ModelOption = { label: string; boundary: string; close: string };
+  type CadenceOption = { label: string; rhythm: string };
+  type ContinuationOption = { label: string; rule: string; proposal: string };
+  type BlueprintData = {
+    work: Record<string, WorkOption>;
+    model: Record<string, ModelOption>;
+    cadence: Record<string, CadenceOption>;
+    continuation: Record<string, ContinuationOption>;
+  };
+
+  const generator = document.querySelector<HTMLElement>("[data-blueprint-generator]");
+  const dataNode = document.querySelector<HTMLScriptElement>("#blueprint-data");
+
+  if (generator && dataNode) {
+    const data = JSON.parse(dataNode.textContent ?? "{}") as BlueprintData;
+    const audience = generator.querySelector<HTMLInputElement>("[data-blueprint-audience]");
+    const outcome = generator.querySelector<HTMLTextAreaElement>("[data-blueprint-outcome]");
+    const deliverable = generator.querySelector<HTMLInputElement>("[data-blueprint-deliverable]");
+    const work = generator.querySelector<HTMLSelectElement>("[data-blueprint-work]");
+    const model = generator.querySelector<HTMLSelectElement>("[data-blueprint-model]");
+    const cadence = generator.querySelector<HTMLSelectElement>("[data-blueprint-cadence]");
+    const continuation = generator.querySelector<HTMLSelectElement>("[data-blueprint-continuation]");
+    const summary = generator.querySelector<HTMLElement>("[data-blueprint-summary]");
+    const status = generator.querySelector<HTMLElement>("[data-blueprint-status]");
+    const defaults = {
+      audience: "a growing service business",
+      outcome: "turn more qualified enquiries into clear next steps",
+      deliverable: "a prioritised action plan",
+      work: "strategy",
+      model: "sprint",
+      cadence: "weekly",
+      continuation: "optimise",
+    };
+
+    const text = (value: string | undefined, fallback: string) => value?.trim() || fallback;
+    const values = () => {
+      const selectedWork = data.work[work?.value ?? defaults.work];
+      const selectedModel = data.model[model?.value ?? defaults.model];
+      const selectedCadence = data.cadence[cadence?.value ?? defaults.cadence];
+      const selectedContinuation = data.continuation[continuation?.value ?? defaults.continuation];
+      const who = text(audience?.value, defaults.audience);
+      const result = text(outcome?.value, defaults.outcome);
+      const first = text(deliverable?.value, defaults.deliverable);
+      return {
+        selectedWork,
+        selectedModel,
+        selectedCadence,
+        selectedContinuation,
+        sections: [
+          ["01 · PROMISE", `Help ${who} ${result} through ${selectedWork.mechanism}. The first useful deliverable is ${first}.`],
+          ["02 · BOUNDARY", `Included: ${selectedModel.boundary}. ${selectedModel.close}`],
+          ["03 · KICKOFF", `Collect ${selectedWork.inputs}. Name the client approver, delivery owner, first milestone, and response window.`],
+          ["04 · DELIVERY LOOP", `${selectedCadence.rhythm} Pause at each gate until the client accepts, changes, or stops the next step.`],
+          ["05 · EVIDENCE", `Use ${selectedWork.proof} as the review evidence. Record the baseline, what changed, what remains uncertain, and the next decision.`],
+          ["06 · CONTINUATION RULE", `${selectedContinuation.rule} ${selectedContinuation.proposal}`],
+        ],
+      };
+    };
+
+    const outputTargets = [
+      "[data-blueprint-promise]",
+      "[data-blueprint-boundary]",
+      "[data-blueprint-kickoff]",
+      "[data-blueprint-delivery]",
+      "[data-blueprint-evidence]",
+      "[data-blueprint-next]",
+    ];
+
+    const render = () => {
+      const current = values();
+      outputTargets.forEach((selector, index) => {
+        const target = generator.querySelector<HTMLElement>(selector);
+        if (target) target.textContent = current.sections[index][1];
+      });
+      if (summary) summary.textContent = `${current.selectedWork.label} · ${current.selectedModel.label}`;
+    };
+
+    const plainText = () => {
+      const current = values();
+      return [
+        "CLIENT WORKFLOW BLUEPRINT",
+        `${current.selectedWork.label} · ${current.selectedModel.label}`,
+        "Generated free at https://www.retainr.io/tools/client-workflow-blueprint/",
+        "",
+        ...current.sections.flatMap(([heading, copy]) => [heading, copy, ""]),
+        "Operational starting point only. Review contracts, privacy, security, and professional requirements separately.",
+      ].join("\n");
+    };
+
+    const reportAction = (action: string) => {
+      window.dispatchEvent(new CustomEvent("retainr:tool_action", {
+        detail: { tool: "client-workflow-blueprint", action, page_path: window.location.pathname },
+      }));
+    };
+
+    [audience, outcome, deliverable].forEach((field) => field?.addEventListener("input", render));
+    [work, model, cadence, continuation].forEach((field) => field?.addEventListener("change", render));
+
+    generator.querySelector("[data-blueprint-copy]")?.addEventListener("click", async () => {
+      try {
+        if (!navigator.clipboard?.writeText) throw new Error("Clipboard API unavailable");
+        await navigator.clipboard.writeText(plainText());
+        if (status) status.textContent = "Blueprint copied. Adapt it in your client workspace or proposal.";
+        reportAction("copy");
+      } catch {
+        if (status) status.textContent = "Copying is unavailable here. Download the plain-text file instead.";
+      }
+    });
+
+    generator.querySelector("[data-blueprint-download]")?.addEventListener("click", () => {
+      const blob = new Blob([plainText()], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "client-workflow-blueprint.txt";
+      document.body.append(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1_000);
+      if (status) status.textContent = "Plain-text blueprint downloaded.";
+      reportAction("download");
+    });
+
+    generator.querySelector("[data-blueprint-print]")?.addEventListener("click", () => {
+      reportAction("print");
+      window.print();
+    });
+
+    generator.querySelector("[data-blueprint-reset]")?.addEventListener("click", () => {
+      if (audience) audience.value = defaults.audience;
+      if (outcome) outcome.value = defaults.outcome;
+      if (deliverable) deliverable.value = defaults.deliverable;
+      if (work) work.value = defaults.work;
+      if (model) model.value = defaults.model;
+      if (cadence) cadence.value = defaults.cadence;
+      if (continuation) continuation.value = defaults.continuation;
+      render();
+      if (status) status.textContent = "Blueprint reset to the example engagement.";
+      reportAction("reset");
+    });
+  }
+</script>

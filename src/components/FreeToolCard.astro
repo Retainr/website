@@ -45,6 +45,13 @@ const { tool, compact = false } = Astro.props;
         <span>Pitch a retainer</span>
       </div>
     )}
+    {tool.kind === "workflow-blueprint" && (
+      <div class="free-tool-blueprint-preview" aria-hidden="true">
+        <strong>CLIENT WORKFLOW</strong>
+        <div><span>Promise</span><i></i><span>Kickoff</span><i></i><span>Deliver</span></div>
+        <div><span>Evidence</span><i></i><span>Decide</span><i></i><span>Continue</span></div>
+      </div>
+    )}
     <span class="free-tool-format">{tool.format}</span>
   </a>
   <div class="free-tool-card-copy">

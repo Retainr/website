@@ -7138,6 +7138,8 @@ body {
 
 .free-tool-card:nth-child(2) { box-shadow: 8px 8px 0 var(--orange); }
 .free-tool-card:nth-child(3) { box-shadow: 8px 8px 0 var(--green); }
+.free-tool-card:nth-child(4) { box-shadow: 8px 8px 0 var(--yellow); }
+.free-tool-card:nth-child(5) { box-shadow: 8px 8px 0 var(--orange); }
 
 .free-tool-card:hover {
   transform: translate(-3px, -3px);
@@ -7158,6 +7160,7 @@ body {
 .free-tool-card-image-editor .free-tool-visual { background: var(--ice); }
 .free-tool-card-workbook .free-tool-visual { background: var(--orange); }
 .free-tool-card-script-desk .free-tool-visual { background: var(--yellow); }
+.free-tool-card-workflow-blueprint .free-tool-visual { background: var(--green); }
 
 .free-tool-card-workbook .free-tool-visual > img {
   width: min(210px, 78%);
@@ -7293,6 +7296,49 @@ body {
 }
 
 .free-tool-script-preview span:last-child { border-bottom: 0; }
+
+.free-tool-blueprint-preview {
+  display: grid;
+  width: min(295px, 100%);
+  gap: 14px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  padding: 18px;
+  background: var(--white);
+  box-shadow: 7px 7px 0 var(--yellow);
+  transform: rotate(-1deg);
+}
+
+.free-tool-blueprint-preview strong {
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 12px;
+  font-size: 0.76rem;
+}
+
+.free-tool-blueprint-preview > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18px minmax(0, 1fr) 18px minmax(0, 1fr);
+  gap: 4px;
+  align-items: center;
+}
+
+.free-tool-blueprint-preview span {
+  display: grid;
+  min-height: 42px;
+  place-items: center;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  padding: 5px;
+  background: var(--ice);
+  font-size: 0.58rem;
+  font-weight: 900;
+  text-align: center;
+}
+
+.free-tool-blueprint-preview i {
+  height: 2px;
+  background: var(--ink);
+}
 
 .free-tool-card-copy {
   display: flex;
@@ -7604,12 +7650,69 @@ body {
   font-size: 0.68rem;
 }
 
-.checklist-generator-section {
+.blueprint-hero-map {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18px minmax(0, 1fr) 18px minmax(0, 1fr);
+  gap: 9px;
+  align-items: center;
+  border: 2px solid var(--white);
+  border-radius: 8px;
+  padding: 28px;
+  background: var(--green);
+  color: var(--ink);
+  box-shadow: 12px 12px 0 var(--yellow);
+  transform: rotate(1deg);
+}
+
+.blueprint-hero-map span {
+  display: grid;
+  min-height: 70px;
+  place-items: center;
+  border: 2px solid var(--ink);
+  border-radius: 5px;
+  padding: 10px;
+  background: var(--white);
+  font-size: 0.69rem;
+  font-weight: 950;
+  text-align: center;
+}
+
+.blueprint-hero-map i {
+  height: 2px;
+  background: var(--ink);
+}
+
+.blueprint-hero-map i:nth-of-type(3) {
+  width: 2px;
+  height: 18px;
+  grid-column: 5;
+  grid-row: 2;
+  justify-self: center;
+}
+
+.blueprint-hero-map span:nth-of-type(4) {
+  grid-column: 5;
+  grid-row: 3;
+}
+
+.blueprint-hero-map i:nth-of-type(4) {
+  grid-column: 4;
+  grid-row: 3;
+}
+
+.blueprint-hero-map span:nth-of-type(5) {
+  grid-column: 3;
+  grid-row: 3;
+}
+
+.checklist-generator-section,
+.blueprint-generator-section {
   padding: 78px 0 96px;
   background: var(--ice);
 }
 
-.checklist-generator {
+.checklist-generator,
+.blueprint-generator {
   display: grid;
   grid-template-columns: minmax(260px, 0.62fr) minmax(0, 1.38fr);
   overflow: hidden;
@@ -7620,7 +7723,9 @@ body {
 }
 
 .checklist-builder-panel,
-.checklist-output-panel {
+.checklist-output-panel,
+.blueprint-builder-panel,
+.blueprint-output-panel {
   min-width: 0;
   padding: 30px;
 }
@@ -7631,6 +7736,47 @@ body {
   gap: 26px;
   border-right: 2px solid var(--ink);
   background: var(--yellow);
+}
+
+.blueprint-generator { grid-template-columns: minmax(330px, 0.82fr) minmax(0, 1.18fr); }
+
+.blueprint-builder-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  border-right: 2px solid var(--ink);
+  background: var(--yellow);
+}
+
+.blueprint-builder-panel > label,
+.blueprint-choice-grid label {
+  display: grid;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+.blueprint-builder-panel input,
+.blueprint-builder-panel textarea,
+.blueprint-builder-panel select {
+  width: 100%;
+  min-height: 48px;
+  border: 2px solid var(--ink);
+  border-radius: 5px;
+  padding: 10px 12px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 730;
+}
+
+.blueprint-builder-panel textarea { resize: vertical; }
+
+.blueprint-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
 }
 
 .checklist-builder-heading,
@@ -7690,6 +7836,55 @@ body {
   display: grid;
   align-content: start;
 }
+
+.blueprint-output-panel {
+  display: grid;
+  align-content: start;
+}
+
+.blueprint-output {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 28px 0;
+}
+
+.blueprint-output article {
+  min-width: 0;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  padding: 18px;
+  background: var(--white);
+  box-shadow: 4px 4px 0 var(--ice);
+}
+
+.blueprint-output article:nth-child(2),
+.blueprint-output article:nth-child(5) { box-shadow: 4px 4px 0 var(--orange); }
+
+.blueprint-output article:nth-child(3),
+.blueprint-output article:nth-child(6) { box-shadow: 4px 4px 0 var(--green); }
+
+.blueprint-output small {
+  color: var(--orange);
+  font-size: 0.64rem;
+  font-weight: 950;
+  letter-spacing: 0.03em;
+}
+
+.blueprint-output h3 {
+  margin: 8px 0;
+  font-size: 1rem;
+  line-height: 1.15;
+}
+
+.blueprint-output p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.52;
+}
+
+.blueprint-output .blueprint-continuation-card { background: var(--ice); }
 
 .generated-checklist {
   display: grid;
@@ -7829,7 +8024,8 @@ body {
   .tool-detail-hero-grid,
   .tool-explanation-grid,
   .faq-layout,
-  .checklist-generator {
+  .checklist-generator,
+  .blueprint-generator {
     grid-template-columns: 1fr;
   }
 
@@ -7840,7 +8036,8 @@ body {
 
   .checklist-hero-sheet { width: min(520px, calc(100% - 18px)); }
 
-  .checklist-builder-panel {
+  .checklist-builder-panel,
+  .blueprint-builder-panel {
     border-right: 0;
     border-bottom: 2px solid var(--ink);
   }
@@ -7878,11 +8075,15 @@ body {
   .free-tools-principles-grid h2,
   .tool-explanation-grid h2 { font-size: 2rem; }
 
-  .checklist-hero-sheet { padding: 24px; }
-  .checklist-generator-section { padding: 48px 0 78px; }
+  .checklist-hero-sheet,
+  .blueprint-hero-map { padding: 24px; }
+  .checklist-generator-section,
+  .blueprint-generator-section { padding: 48px 0 78px; }
 
   .checklist-builder-panel,
-  .checklist-output-panel { padding: 22px 18px; }
+  .checklist-output-panel,
+  .blueprint-builder-panel,
+  .blueprint-output-panel { padding: 22px 18px; }
 
   .checklist-builder-heading,
   .checklist-output-heading { gap: 10px; }
@@ -7896,6 +8097,11 @@ body {
     width: 100%;
     justify-content: center;
   }
+
+  .blueprint-choice-grid,
+  .blueprint-output { grid-template-columns: 1fr; }
+
+  .blueprint-hero-map { grid-template-columns: minmax(0, 1fr) 12px minmax(0, 1fr) 12px minmax(0, 1fr); }
 
   .free-tools-moments li,
   .tool-step-list li {
@@ -8179,6 +8385,7 @@ body {
   .site-footer,
   .tool-detail-hero,
   .checklist-builder-panel,
+  .blueprint-builder-panel,
   .tool-explanation-section,
   .tool-steps-section,
   .tool-related-section,
@@ -8190,19 +8397,23 @@ body {
     display: none !important;
   }
 
-  .checklist-generator-section {
+  .checklist-generator-section,
+  .blueprint-generator-section {
     padding: 0;
     background: var(--white);
   }
 
-  .checklist-generator {
+  .checklist-generator,
+  .blueprint-generator {
     display: block;
     width: 100%;
     border: 0;
     box-shadow: none;
   }
 
-  .checklist-output-panel { padding: 0; }
+  .checklist-output-panel,
+  .blueprint-output-panel { padding: 0; }
   .generated-checklist { break-inside: auto; }
   .generated-checklist li { break-inside: avoid; }
+  .blueprint-output article { break-inside: avoid; box-shadow: none; }
 }

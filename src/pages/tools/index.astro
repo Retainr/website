@@ -7,7 +7,7 @@ import { freeTools, freeToolsUpdatedAt } from "@/data/freeTools";
 
 const path = "/tools/";
 const title = "Free Tools for Freelancers and Digital Creators | Retainr";
-const description = "Free, no-signup tools and workbooks for client onboarding, image editing, offer planning, and recurring freelance revenue.";
+const description = "Free, no-signup tools and workbooks for designing client workflows, onboarding, image editing, offer planning, and recurring freelance revenue.";
 const site = Astro.site ?? "https://www.retainr.io";
 const faqs = [
   {
@@ -16,7 +16,7 @@ const faqs = [
   },
   {
     question: "Do the browser tools upload my files or checklist choices?",
-    answer: "No. The image editor and checklist generator run in your browser. Retainr does not receive the image you open or the checklist choices you make.",
+    answer: "No. The image editor, workflow blueprint, and checklist generator run in your browser. Retainr does not receive the image, text, or choices you use in them.",
   },
   {
     question: "Can I use the outputs for client work?",
@@ -80,7 +80,7 @@ const collectionSchema = {
         <h1>Useful before signup. Useful even if you never sign up.</h1>
       </div>
       <div class="free-tools-hero-copy">
-        <p>Practical tools for the work surrounding a freelance engagement: choosing an offer, handling the client conversation, preparing the kickoff, and getting assets ready to deliver.</p>
+        <p>Practical tools for the work surrounding a freelance engagement: choosing an offer, designing the workflow, handling the client conversation, preparing the kickoff, and getting assets ready to deliver.</p>
         <ul aria-label="Free tools access policy">
           <li>No account</li>
           <li>No email gate</li>
@@ -107,13 +107,14 @@ const collectionSchema = {
     <div class="container">
       <div class="section-heading">
         <span class="eyebrow">Use them in sequence</span>
-        <h2 id="free-tools-moments-title">Four moments in a stronger client workflow.</h2>
+        <h2 id="free-tools-moments-title">Five moments in a stronger client workflow.</h2>
       </div>
       <ol>
         <li><span>01</span><div><strong>Before the offer</strong><p>Use the skills workbook to choose a problem worth solving and shape a focused first service.</p></div></li>
-        <li><span>02</span><div><strong>During the conversation</strong><p>Open the Freelancer Desk to adapt a clear pricing, kickoff, or retainer script.</p></div></li>
-        <li><span>03</span><div><strong>After the client says yes</strong><p>Generate an onboarding checklist that makes responsibilities, access, and the first milestone explicit.</p></div></li>
-        <li><span>04</span><div><strong>During delivery</strong><p>Use the private image editor for quick asset corrections without sending the file to another service.</p></div></li>
+        <li><span>02</span><div><strong>Before the proposal</strong><p>Generate a workflow blueprint that connects the promise, boundary, delivery evidence, decisions, and honest continuation rule.</p></div></li>
+        <li><span>03</span><div><strong>During the conversation</strong><p>Open the Freelancer Desk to adapt a clear pricing, kickoff, or retainer script.</p></div></li>
+        <li><span>04</span><div><strong>After the client says yes</strong><p>Generate an onboarding checklist that makes responsibilities, access, and the first milestone explicit.</p></div></li>
+        <li><span>05</span><div><strong>During delivery</strong><p>Use the private image editor for quick asset corrections without sending the file to another service.</p></div></li>
       </ol>
     </div>
   </section>

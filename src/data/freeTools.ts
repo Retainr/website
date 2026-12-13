@@ -1,4 +1,4 @@
-export type FreeToolKind = "script-desk" | "workbook" | "image-editor" | "checklist";
+export type FreeToolKind = "script-desk" | "workflow-blueprint" | "workbook" | "image-editor" | "checklist";
 
 export type FreeTool = {
   kind: FreeToolKind;
@@ -16,6 +16,19 @@ export type FreeTool = {
 export const freeToolsUpdatedAt = "2026-12-13";
 
 export const freeTools: FreeTool[] = [
+  {
+    kind: "workflow-blueprint",
+    path: "/tools/client-workflow-blueprint/",
+    name: "Free Client Workflow Blueprint Generator",
+    shortName: "Client Workflow Blueprint",
+    description:
+      "Turn one engagement into a connected offer boundary, kickoff, delivery rhythm, decision gates, evidence loop, and continuation rule without uploading client data.",
+    audience: "Freelancers, consultants, agencies, and independent specialists designing a client engagement.",
+    whenToUse: "Before writing the proposal or turning an accepted offer into a delivery system.",
+    action: "Build the workflow",
+    highlights: ["Six connected decisions", "Local browser generation", "Copy, TXT, and print"],
+    format: "Interactive blueprint",
+  },
   {
     kind: "script-desk",
     path: "/tools/freelancer-desk/",

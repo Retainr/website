@@ -25,6 +25,7 @@ const requiredFiles = [
   "open-source-solution-for-freelancers-agencies/index.html",
   "tools/index.html",
   "tools/freelancer-desk/index.html",
+  "tools/client-workflow-blueprint/index.html",
   "tools/image-editor/index.html",
   "tools/freelance-client-onboarding-checklist/index.html",
   "guides/agency-freelancing-skills-you-need-to-know/index.html",
@@ -209,6 +210,7 @@ if (await exists(path.join(dist, "sitemap.xml"))) {
     "/blog/",
     "/tools/",
     "/tools/freelancer-desk/",
+    "/tools/client-workflow-blueprint/",
     "/tools/image-editor/",
     "/tools/freelance-client-onboarding-checklist/",
     "/guides/agency-freelancing-skills-you-need-to-know/",
@@ -250,6 +252,7 @@ if (await exists(path.join(dist, "llms.txt"))) {
     failures.add("llms.txt is missing the changelog RSS feed");
   }
   for (const route of [
+    "/tools/client-workflow-blueprint/",
     "/tools/image-editor/",
     "/tools/freelance-client-onboarding-checklist/",
     "/guides/agency-freelancing-skills-you-need-to-know/",
@@ -274,6 +277,7 @@ if (await exists(path.join(dist, "llms.txt"))) {
 const freeToolPages = [
   "tools/index.html",
   "tools/freelancer-desk/index.html",
+  "tools/client-workflow-blueprint/index.html",
   "tools/image-editor/index.html",
   "tools/freelance-client-onboarding-checklist/index.html",
   "guides/agency-freelancing-skills-you-need-to-know/index.html",
@@ -288,6 +292,23 @@ if (await exists(path.join(dist, "index.html"))) {
   if (scripts.filter(([details]) => /<details\b[^>]*\sopen(?:[\s=>])/.test(details)).length !== 1 ||
       scripts.some(([details]) => !/<summary[^>]*>[^<]+<\/summary>[\s\S]*?<blockquote[^>]*>[^<]+<\/blockquote>/.test(details))) {
     failures.add("Freelancer Desk must expose one default script and let readers open every script without JavaScript");
+  }
+}
+
+if (await exists(path.join(dist, "tools/client-workflow-blueprint/index.html"))) {
+  const blueprint = await readFile(path.join(dist, "tools/client-workflow-blueprint/index.html"), "utf8");
+  for (const required of [
+    "data-blueprint-audience",
+    "data-blueprint-outcome",
+    "data-blueprint-deliverable",
+    "data-blueprint-copy",
+    "data-blueprint-download",
+    "data-blueprint-print",
+    "Your entries stay in this page",
+  ]) {
+    if (!blueprint.includes(required)) {
+      failures.add(`Client Workflow Blueprint is missing: ${required}`);
+    }
   }
 }
 
