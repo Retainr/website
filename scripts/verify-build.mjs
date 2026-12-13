@@ -303,7 +303,9 @@ if (await exists(path.join(dist, "tools/client-workflow-blueprint/index.html")))
     "data-blueprint-deliverable",
     "data-blueprint-copy",
     "data-blueprint-download",
+    "data-blueprint-json",
     "data-blueprint-print",
+    "retainr.client-workflow-blueprint.v1",
     "Your entries stay in this page",
   ]) {
     if (!blueprint.includes(required)) {

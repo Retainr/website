@@ -26,7 +26,7 @@ export const freeTools: FreeTool[] = [
     audience: "Freelancers, consultants, agencies, and independent specialists designing a client engagement.",
     whenToUse: "Before writing the proposal or turning an accepted offer into a delivery system.",
     action: "Build the workflow",
-    highlights: ["Six connected decisions", "Local browser generation", "Copy, TXT, and print"],
+    highlights: ["Six connected decisions", "Local browser generation", "Text and agent-ready JSON"],
     format: "Interactive blueprint",
   },
   {

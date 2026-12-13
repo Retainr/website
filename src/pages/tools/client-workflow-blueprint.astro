@@ -163,7 +163,7 @@ const schema = {
         "Delivery cadence",
         "Decision gates",
         "Evidence and continuation rules",
-        "Copy, plain-text download, and print",
+        "Copy, plain-text download, agent-ready JSON, and print",
       ],
       audience: { "@type": "Audience", audienceType: "Freelancers, consultants, agencies, creators, and independent specialists" },
       creator: { "@id": "https://www.retainr.io/#pierre-henry" },
@@ -213,7 +213,7 @@ const schema = {
   </section>
 
   <section class="blueprint-generator-section" aria-labelledby="blueprint-generator-title">
-    <div class="container blueprint-generator" data-blueprint-generator>
+    <div class="container blueprint-generator" data-blueprint-generator data-blueprint-schema="retainr.client-workflow-blueprint.v1">
       <div class="blueprint-builder-panel">
         <div class="checklist-builder-heading">
           <span class="editor-step">01</span>
@@ -250,6 +250,7 @@ const schema = {
         <div class="checklist-actions" aria-label="Blueprint export actions">
           <button class="button yellow" type="button" data-blueprint-copy>Copy blueprint</button>
           <button class="button ghost" type="button" data-blueprint-download>Download .txt</button>
+          <button class="button ghost" type="button" data-blueprint-json>Agent-ready JSON</button>
           <button class="button ghost" type="button" data-blueprint-print>Print</button>
           <button class="button ghost" type="button" data-blueprint-reset>Reset</button>
         </div>
@@ -389,6 +390,32 @@ const schema = {
       if (summary) summary.textContent = `${current.selectedWork.label} · ${current.selectedModel.label}`;
     };
 
+    const blueprintObject = () => {
+      const current = values();
+      return {
+        schema: "retainr.client-workflow-blueprint.v1",
+        source: "https://www.retainr.io/tools/client-workflow-blueprint/",
+        privacy: "Generated locally. Review and remove confidential information before sharing this file.",
+        engagement: {
+          audience: text(audience?.value, defaults.audience),
+          outcome: text(outcome?.value, defaults.outcome),
+          firstDeliverable: text(deliverable?.value, defaults.deliverable),
+          workType: { id: work?.value ?? defaults.work, label: current.selectedWork.label },
+          model: { id: model?.value ?? defaults.model, label: current.selectedModel.label },
+          cadence: { id: cadence?.value ?? defaults.cadence, label: current.selectedCadence.label },
+          continuation: {
+            id: continuation?.value ?? defaults.continuation,
+            label: current.selectedContinuation.label,
+          },
+        },
+        workflow: current.sections.map(([heading, copy]) => ({
+          stage: heading.replace(/^\d+ · /, "").toLowerCase().replaceAll(" ", "-"),
+          heading,
+          guidance: copy,
+        })),
+      };
+    };
+
     const plainText = () => {
       const current = values();
       return [
@@ -433,6 +460,21 @@ const schema = {
       window.setTimeout(() => URL.revokeObjectURL(url), 1_000);
       if (status) status.textContent = "Plain-text blueprint downloaded.";
       reportAction("download");
+    });
+
+    generator.querySelector("[data-blueprint-json]")?.addEventListener("click", () => {
+      const json = `${JSON.stringify(blueprintObject(), null, 2)}\n`;
+      const blob = new Blob([json], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "client-workflow-blueprint.json";
+      document.body.append(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1_000);
+      if (status) status.textContent = "Agent-ready JSON downloaded. Review it before sharing with any external system.";
+      reportAction("download_json");
     });
 
     generator.querySelector("[data-blueprint-print]")?.addEventListener("click", () => {
