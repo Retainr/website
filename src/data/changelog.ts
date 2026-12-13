@@ -15,9 +15,25 @@ export type ChangelogEntry = {
 export const changelogEntryId = (entry: ChangelogEntry) =>
   `release-${entry.date}-${entry.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
 
-export const changelogReviewedThrough = "8973a58541fd0338478e1022ad26d415ecb2f6e1";
+export const changelogReviewedThrough = "8a06083c6da5122a9a5a631a980e571673d0f7cf";
 
 export const changelogEntries: ChangelogEntry[] = [
+  {
+    date: "2026-12-13",
+    kind: "new",
+    title: "A client workflow blueprint that connects the whole engagement",
+    summary:
+      "A new private browser tool turns one client outcome into a practical operating system instead of another disconnected template.",
+    details: [
+      "Connect the promise, scope boundary, kickoff inputs, delivery rhythm, decision gates, evidence, and continuation rule in one portable blueprint.",
+      "Adapt the result across consulting, creative, technical, growth, and operational work, with project and recurring engagement models.",
+      "Copy, download, or print the blueprint without creating an account or submitting client information to Retainr.",
+    ],
+    source: {
+      repository: "website",
+      commits: ["8a06083c6da5122a9a5a631a980e571673d0f7cf"],
+    },
+  },
   {
     date: "2026-12-13",
     kind: "new",
