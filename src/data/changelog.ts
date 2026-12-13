@@ -15,7 +15,7 @@ export type ChangelogEntry = {
 export const changelogEntryId = (entry: ChangelogEntry) =>
   `release-${entry.date}-${entry.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
 
-export const changelogReviewedThrough = "8a06083c6da5122a9a5a631a980e571673d0f7cf";
+export const changelogReviewedThrough = "3109c5caf617581ce26b8c1d88119beaff2e8a5f";
 
 export const changelogEntries: ChangelogEntry[] = [
   {
@@ -27,11 +27,14 @@ export const changelogEntries: ChangelogEntry[] = [
     details: [
       "Connect the promise, scope boundary, kickoff inputs, delivery rhythm, decision gates, evidence, and continuation rule in one portable blueprint.",
       "Adapt the result across consulting, creative, technical, growth, and operational work, with project and recurring engagement models.",
-      "Copy, download, or print the blueprint without creating an account or submitting client information to Retainr.",
+      "Copy, download, print, or export a versioned agent-ready JSON blueprint without creating an account or submitting client information to Retainr.",
     ],
     source: {
       repository: "website",
-      commits: ["8a06083c6da5122a9a5a631a980e571673d0f7cf"],
+      commits: [
+        "8a06083c6da5122a9a5a631a980e571673d0f7cf",
+        "3109c5caf617581ce26b8c1d88119beaff2e8a5f",
+      ],
     },
   },
   {
