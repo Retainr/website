@@ -158,6 +158,8 @@ const schema = {
       isAccessibleForFree: true,
       offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
       featureList: [
+        "Reopen a saved JSON blueprint locally",
+        "Scope stress test for common client setbacks",
         "Outcome and scope framing",
         "Kickoff input plan",
         "Delivery cadence",
@@ -232,6 +234,14 @@ const schema = {
           <strong>Private by design.</strong>
           <p>Your entries stay in this page. Avoid real names, passwords, personal information, and confidential project details.</p>
         </div>
+        <details class="blueprint-import">
+          <summary>Reopen a saved blueprint</summary>
+          <label for="blueprint-import-json">Paste the contents of your Retainr JSON export</label>
+          <textarea id="blueprint-import-json" rows="3" spellcheck="false" autocomplete="off" data-blueprint-import-text></textarea>
+          <p>Import replaces the fields above and regenerates the plan from those fields. The pasted JSON stays in this tab.</p>
+          <button class="button ghost" type="button" data-blueprint-import>Load blueprint</button>
+          <p class="checklist-status" data-blueprint-import-status role="status"></p>
+        </details>
       </div>
 
       <div class="blueprint-output-panel">
@@ -239,7 +249,7 @@ const schema = {
           <span class="editor-step">02</span>
           <div><h2>Your engagement operating system</h2><p data-blueprint-summary>{defaultWork.label} · {defaultModel.label}</p></div>
         </div>
-        <div class="blueprint-output" data-blueprint-output aria-live="polite">
+        <div class="blueprint-output" data-blueprint-output>
           <article><small>01 · Promise</small><h3>Sell the decision, not the activity</h3><p data-blueprint-promise>Help {defaults.audience} {defaults.outcome} through {defaultWork.mechanism}. The first useful deliverable is {defaults.deliverable}.</p></article>
           <article><small>02 · Boundary</small><h3>Make “done” visible</h3><p data-blueprint-boundary>Included: {defaultModel.boundary}. {defaultModel.close}</p></article>
           <article><small>03 · Kickoff</small><h3>Request only what changes the work</h3><p data-blueprint-kickoff>Collect {defaultWork.inputs}. Name the client approver, delivery owner, first milestone, and response window.</p></article>
@@ -255,6 +265,13 @@ const schema = {
           <button class="button ghost" type="button" data-blueprint-reset>Reset</button>
         </div>
         <p class="checklist-status" data-blueprint-status aria-live="polite">Edit any input. The blueprint updates as you type.</p>
+        <section class="blueprint-stress-test" aria-labelledby="blueprint-stress-test">
+          <h3 id="blueprint-stress-test">Stress-test your scope</h3>
+          <p>Pick the situation most likely to interrupt delivery. Use the suggested rule in your proposal or kickoff notes.</p>
+          <details><summary>Feedback arrives late</summary><p><strong>Delivery loop:</strong> Agree a feedback deadline and a fallback. If it passes, continue independent tasks and reschedule only the work that needs approval.</p></details>
+          <details><summary>The approver is unavailable</summary><p><strong>Kickoff:</strong> Name a backup who can make the same decision. Agree which work can proceed and which milestone pauses if neither approver is available.</p></details>
+          <details><summary>The client asks for something extra</summary><p><strong>Boundary:</strong> Check whether the request fits the agreed scope. If it doesn’t, agree what it replaces, move it to a later phase, or quote it separately before starting.</p></details>
+        </section>
       </div>
     </div>
   </section>
@@ -337,6 +354,9 @@ const schema = {
     const continuation = generator.querySelector<HTMLSelectElement>("[data-blueprint-continuation]");
     const summary = generator.querySelector<HTMLElement>("[data-blueprint-summary]");
     const status = generator.querySelector<HTMLElement>("[data-blueprint-status]");
+    const importText = generator.querySelector<HTMLTextAreaElement>("[data-blueprint-import-text]");
+    const importStatus = generator.querySelector<HTMLElement>("[data-blueprint-import-status]");
+    const schema = generator.dataset.blueprintSchema;
     const defaults = {
       audience: "a growing service business",
       outcome: "turn more qualified enquiries into clear next steps",
@@ -393,7 +413,7 @@ const schema = {
     const blueprintObject = () => {
       const current = values();
       return {
-        schema: "retainr.client-workflow-blueprint.v1",
+        schema,
         source: "https://www.retainr.io/tools/client-workflow-blueprint/",
         privacy: "Generated locally. Review and remove confidential information before sharing this file.",
         engagement: {
@@ -436,6 +456,50 @@ const schema = {
 
     [audience, outcome, deliverable].forEach((field) => field?.addEventListener("input", render));
     [work, model, cadence, continuation].forEach((field) => field?.addEventListener("change", render));
+
+    generator.querySelector("[data-blueprint-import]")?.addEventListener("click", () => {
+      if (!importText || !importStatus || !audience || !outcome || !deliverable ||
+          !work || !model || !cadence || !continuation) return;
+
+      const raw = importText.value.trim();
+      if (!raw || raw.length > 32_768) {
+        importStatus.textContent = "Paste a Retainr blueprint export under 32,768 characters.";
+        return;
+      }
+
+      try {
+        const saved = JSON.parse(raw);
+        if (saved?.schema !== schema || !saved.engagement) throw new Error("Unsupported blueprint");
+
+        const fields = [
+          [audience, saved.engagement.audience],
+          [outcome, saved.engagement.outcome],
+          [deliverable, saved.engagement.firstDeliverable],
+          [work, saved.engagement.workType?.id],
+          [model, saved.engagement.model?.id],
+          [cadence, saved.engagement.cadence?.id],
+          [continuation, saved.engagement.continuation?.id],
+        ] as const;
+
+        const valid = fields.every(([field, value]) => {
+          if (typeof value !== "string" || !value.trim()) return false;
+          if (field instanceof HTMLSelectElement) {
+            return Array.from(field.options).some((option) => option.value === value);
+          }
+          return value.length <= field.maxLength &&
+            (!(field instanceof HTMLInputElement) || !/[\r\n]/.test(value));
+        });
+        if (!valid) throw new Error("Invalid engagement fields");
+
+        for (const [field, value] of fields) field.value = value;
+        render();
+        importText.value = "";
+        importStatus.textContent = "Blueprint loaded. Review the updated fields and plan.";
+        if (status) status.textContent = "Edit any input. The blueprint updates as you type.";
+      } catch {
+        importStatus.textContent = "This JSON does not match a supported Retainr blueprint. Your current plan is unchanged.";
+      }
+    });
 
     generator.querySelector("[data-blueprint-copy]")?.addEventListener("click", async () => {
       try {

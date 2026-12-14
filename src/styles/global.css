@@ -7773,6 +7773,27 @@ body {
 
 .blueprint-builder-panel textarea { resize: vertical; }
 
+.blueprint-import,
+.blueprint-stress-test {
+  border-top: 2px solid var(--ink);
+  padding-top: 16px;
+  font-size: 0.9rem;
+}
+
+.blueprint-import summary,
+.blueprint-stress-test summary {
+  cursor: pointer;
+  padding-block: 10px;
+  font-weight: 800;
+}
+
+.blueprint-import label { display: block; margin: 8px 0; }
+.blueprint-import p,
+.blueprint-stress-test p { margin: 8px 0 12px; line-height: 1.5; }
+.blueprint-import [role="status"]:empty { display: none; }
+.blueprint-stress-test h3 { margin: 0; }
+.blueprint-stress-test details + details { border-top: 1px solid var(--line); }
+
 .blueprint-choice-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -8393,6 +8414,7 @@ body {
   .tool-share-section,
   .cta-band,
   .checklist-actions,
+  .blueprint-stress-test,
   .crisp-client {
     display: none !important;
   }
