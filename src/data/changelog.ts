@@ -15,9 +15,23 @@ export type ChangelogEntry = {
 export const changelogEntryId = (entry: ChangelogEntry) =>
   `release-${entry.date}-${entry.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
 
-export const changelogReviewedThrough = "3109c5caf617581ce26b8c1d88119beaff2e8a5f";
+export const changelogReviewedThrough = "676235387777d874d44f1c60a35785a69343d8b3";
 
 export const changelogEntries: ChangelogEntry[] = [
+  {
+    date: "2026-12-14",
+    kind: "improved",
+    title: "Reopen a client blueprint and stress-test its scope",
+    summary: "Bring a saved blueprint back into the editor and check how the engagement will handle common setbacks.",
+    details: [
+      "Paste an earlier JSON export to restore the engagement fields and regenerate the plan in your browser.",
+      "Prepare rules for late feedback, an unavailable approver, and requests outside the agreed scope.",
+    ],
+    source: {
+      repository: "website",
+      commits: ["676235387777d874d44f1c60a35785a69343d8b3"],
+    },
+  },
   {
     date: "2026-12-13",
     kind: "new",
