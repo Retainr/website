@@ -4,7 +4,7 @@ import NicheIcon from "./NicheIcon.astro";
 
 type Props = {
   niche: Niche;
-  signupHref: string;
+  signupHref?: string;
 };
 
 const { niche, signupHref } = Astro.props;
@@ -43,7 +43,7 @@ const recurringOffer = niche.offers[niche.offers.length - 1];
       {niche.onboarding.slice(0, 3).map((item) => <span>{item}</span>)}
     </div>
 
-    <code aria-label="Niche-specific signup link">{signupHref}</code>
+    {signupHref && <code aria-label="Niche-specific signup link">{signupHref}</code>}
   </div>
 </div>
 

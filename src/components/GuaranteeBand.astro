@@ -1,4 +1,6 @@
 ---
+import { appUnavailable } from "@/data/site";
+
 const {
   title = "Start small. Keep every capability.",
   subtitle = "Retainr is free forever, so you can build a real offer, invite your team, and test the complete client journey without choosing a plan."
@@ -9,17 +11,20 @@ const {
   <div class="container">
     <div class="section-heading centered" style="max-width: 720px; margin-bottom: 40px;">
       <span class="eyebrow">A Practical First Step</span>
-      <h2>{title}</h2>
-      <p>{subtitle}</p>
+      <h2>{appUnavailable ? "Plan your first offer while the app is offline." : title}</h2>
+      <p>{appUnavailable ? "The free Client Workflow Blueprint is available now and runs in your browser." : subtitle}</p>
     </div>
 
     <div class="guarantee-grid">
       <article class="guarantee-card">
         <div class="guarantee-mark">$0</div>
-        <h3>Use the complete client journey</h3>
+        <h3>{appUnavailable ? "Build a plan for one client" : "Use the complete client journey"}</h3>
         <p>
-          Publish an offer, open its signup flow, invite collaborators, and run onboarding and delivery from the client's point of view.
+          {appUnavailable
+            ? "Define the offer, first deliverable, approvals, and room for follow-on work."
+            : "Publish an offer, open its signup flow, invite collaborators, and run onboarding and delivery from the client's point of view."}
         </p>
+        {appUnavailable && <a class="text-link guarantee-link" href="/tools/client-workflow-blueprint/">Open the free Blueprint →</a>}
       </article>
 
       <article class="guarantee-card">
@@ -92,6 +97,8 @@ const {
     line-height: 1.65;
     margin: 0;
   }
+
+  .guarantee-link { position: relative; z-index: 1; display: inline-block; margin-top: 12px; }
 
   @media (max-width: 768px) {
     .guarantee-grid {

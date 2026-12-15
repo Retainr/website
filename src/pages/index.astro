@@ -10,6 +10,7 @@ import NicheIcon from "@/components/NicheIcon.astro";
 import FreelancerDesk from "@/components/FreelancerDesk.astro";
 import { freeTools } from "@/data/freeTools";
 import { featuredNiches, niches } from "@/data/niches";
+import { appUnavailable } from "@/data/site";
 
 const nicheCount = niches.length;
 const homepageNiches = featuredNiches.slice(0, 4);
@@ -204,8 +205,8 @@ const workdayOutcomes = [
           <h2>See the Retainr Method applied to {homepageNicheCount} specialist businesses.</h2>
           <p>Explore the clearest paths from a specialist first offer to a recurring client plan, then browse all {nicheCount} niche playbooks.</p>
           <div class="niche-routing-note">
-            <strong>Magic signup context</strong>
-            <span>Every niche page passes the audience into onboarding.</span>
+            <strong>{appUnavailable ? "Plan around your specialty" : "Magic signup context"}</strong>
+            <span>{appUnavailable ? "Each playbook has package ideas and example onboarding questions." : "Every niche page passes the audience into onboarding."}</span>
           </div>
         </div>
 
@@ -218,7 +219,7 @@ const workdayOutcomes = [
                 <span class="niche-index" aria-hidden="true">0{index + 1}</span>
               </div>
               <p class="niche-desc">{niche.tagline}</p>
-              <span class="niche-route">Niche-aware onboarding</span>
+              <span class="niche-route">{appUnavailable ? "Specialist playbook" : "Niche-aware onboarding"}</span>
               <span class="button ghost niche-cta">See how it works →</span>
             </a>
           ))}

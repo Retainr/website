@@ -7,7 +7,7 @@ import NicheIcon from "@/components/NicheIcon.astro";
 import NicheSignupVisual from "@/components/NicheSignupVisual.astro";
 import MethodSteps from "@/components/MethodSteps.astro";
 import WorkdayRelief from "@/components/WorkdayRelief.astro";
-import { signupUrl } from "@/data/site";
+import { appUnavailable, signupUrl } from "@/data/site";
 import { featuredNiches, niches, type Niche } from "@/data/niches";
 
 export function getStaticPaths() {
@@ -18,12 +18,13 @@ export function getStaticPaths() {
 }
 
 const { niche } = Astro.props as { niche: Niche };
-const nicheSignupUrl = `${signupUrl}?niche=${niche.slug}`;
+const primaryActionUrl = appUnavailable ? "/tools/client-workflow-blueprint/" : `${signupUrl}?niche=${niche.slug}`;
 const nicheCount = niches.length;
 const relatedNiches = featuredNiches.filter((item) => item.slug !== niche.slug).slice(0, 3);
 const relatedNicheCount = relatedNiches.length;
 const systemLabel = `The System for ${niche.name}`;
-const finalCtaText = "Start free forever";
+const finalCtaText = appUnavailable ? "Open the free Blueprint" : "Start free forever";
+const OfferItem = appUnavailable ? "div" : "a";
 const offerLadder = niche.offers.slice(0, 3);
 const nicheChallenges = niche.painPoints ?? [];
 const nicheOutcomes = niche.benefits ?? [];
@@ -63,7 +64,7 @@ const serviceSchema = {
           sell with confidence, deliver professionally, and turn one-time clients into predictable monthly revenue.
         </p>
         <div class="hero-actions">
-          <a href={nicheSignupUrl} class="button">Start free forever</a>
+          <a href={primaryActionUrl} class="button">{finalCtaText}</a>
           <a href="#method" class="button ghost">See The Method</a>
         </div>
         <div class="hero-proof">
@@ -87,16 +88,18 @@ const serviceSchema = {
         <span class="eyebrow">Built for {niche.name}</span>
         <h2 id="niche-offer-ladder-title">Turn your specialist work into a starter offer, core package, and recurring plan.</h2>
         <p>
-          This page is a niche-specific revenue path. It routes {niche.name} into Retainr with the audience context attached, so signup, onboarding, delivery, and recurring revenue can match the service being sold.
+          {appUnavailable
+            ? "Pick one of these examples as a starting point, then use the free Blueprint to plan its outcome, scope, and first deliverable."
+            : `This page routes ${niche.name} into Retainr with the audience context attached, so signup, onboarding, delivery, and recurring revenue can match the service being sold.`}
         </p>
       </div>
 
       <div class="audience-stack" aria-label={`${niche.name} offer ladder`}>
         {offerLadder.map((offer, index) => (
-          <a href={nicheSignupUrl} class="audience-pill">
+          <OfferItem href={appUnavailable ? undefined : primaryActionUrl} class="audience-pill">
             <strong>{`Package ${index + 1}`}</strong>
             <span>{offer}</span>
-          </a>
+          </OfferItem>
         ))}
       </div>
     </div>
@@ -108,8 +111,8 @@ const serviceSchema = {
     intro={`Retainr does not change the expert work that makes ${niche.name} valuable. It organizes the buying, onboarding, communication, and continuity around it.`}
     challenges={nicheChallenges}
     outcomes={nicheOutcomes}
-    ctaHref={nicheSignupUrl}
-    ctaLabel="Build my client workflow"
+    ctaHref={primaryActionUrl}
+    ctaLabel={appUnavailable ? finalCtaText : "Build my client workflow"}
   />
 
   <MethodSteps
@@ -123,10 +126,12 @@ const serviceSchema = {
         <span class="eyebrow">Onboarding That Fits the Work</span>
         <h2>Start every {niche.name} client with the right questions.</h2>
         <p>
-          Your niche signup link carries the service context into Retainr, so clients enter a relevant path for the offer, files, expectations, and information you need.
+          {appUnavailable
+            ? "Use the example below to plan what to ask before work starts."
+            : "Your niche signup link carries the service context into Retainr, so clients enter a relevant path for the offer, files, expectations, and information you need."}
         </p>
       </div>
-      <NicheSignupVisual niche={niche} signupHref={nicheSignupUrl} />
+      <NicheSignupVisual niche={niche} signupHref={appUnavailable ? undefined : primaryActionUrl} />
     </div>
   </section>
 
@@ -165,6 +170,6 @@ const serviceSchema = {
     title={`Build your ${niche.name} retainer engine`}
     text="Use the Retainr Method to package the first offer, onboard clients cleanly, deliver in one branded portal, and convert one-time wins into recurring revenue."
     cta={finalCtaText}
-    href={nicheSignupUrl}
+    href={primaryActionUrl}
   />
 </BaseLayout>
