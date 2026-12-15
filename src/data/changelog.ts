@@ -15,9 +15,22 @@ export type ChangelogEntry = {
 export const changelogEntryId = (entry: ChangelogEntry) =>
   `release-${entry.date}-${entry.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
 
-export const changelogReviewedThrough = "676235387777d874d44f1c60a35785a69343d8b3";
+export const changelogReviewedThrough = "828765074d7883843396ac34204c7c91dbc8a71a";
 
 export const changelogEntries: ChangelogEntry[] = [
+  {
+    date: "2026-12-16",
+    kind: "improved",
+    title: "Plan a client offer while the app is offline",
+    summary: "The homepage and specialist playbooks now point visitors to the free Client Workflow Blueprint while sign-in and new workspaces are unavailable.",
+    details: [
+      "Use the package and onboarding examples in a specialist playbook to plan your offer, first deliverable, and approvals in the browser.",
+    ],
+    source: {
+      repository: "website",
+      commits: ["828765074d7883843396ac34204c7c91dbc8a71a"],
+    },
+  },
   {
     date: "2026-12-14",
     kind: "improved",
