@@ -117,6 +117,9 @@ if (outageActive && (!homeHtml.includes("https://status.retainr.io/") || !homeHt
 if (!appStatusHtml.includes('data-app-status-live')) {
   failures.add("App status page does not show the live status check");
 }
+if (!appStatusHtml.includes('data-app-operational-copy hidden')) {
+  failures.add("App status page exposes recovery links before the app is operational");
+}
 if (!appStatusHtml.includes('href="https://status.retainr.io/"')) {
   failures.add("App status page does not link to the Better Stack status page");
 }
@@ -149,7 +152,7 @@ for (const file of htmlFiles) {
     const hasFooterTools = /<div[^>]*data-footer-tools[^>]*>[\s\S]*?<a[^>]*href="\/tools\/"/.test(html);
     if (outageActive) {
       if (hasFooterSignup || !hasFooterTools) failures.add(`Missing outage footer tools or active signup form: ${relative}`);
-      if (/\bhref=["']https:\/\/app\.retainr\.io\/(?:signup|login)(?:[?#/"'])/i.test(html)) {
+      if (relative !== "app-status/index.html" && /\bhref=["']https:\/\/app\.retainr\.io\/(?:signup|login)(?:[?#/"'])/i.test(html)) {
         failures.add(`Active app entry point during outage: ${relative}`);
       }
       if (hasFooterTools) footerToolsPages += 1;

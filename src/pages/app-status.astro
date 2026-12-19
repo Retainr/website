@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { appStatusPageUrl, appStatusPath, appUnavailable, loginUrl, signupUrl } from "@/data/site";
+import { appStatusPageUrl, appStatusPath, appUnavailable } from "@/data/site";
 ---
 
 <BaseLayout
@@ -15,15 +15,15 @@ import { appStatusPageUrl, appStatusPath, appUnavailable, loginUrl, signupUrl } 
       <p data-app-status-live role="status" aria-live="polite">Checking live service status…</p>
       <p><a href={appStatusPageUrl} target="_blank" rel="noopener noreferrer">View the live status page at status.retainr.io</a></p>
       <div data-app-unavailable-copy hidden={!appUnavailable}>
-        <p><strong>The app is temporarily unavailable.</strong> That includes sign-in and new workspaces. We’re working on restoring access and will update this page when it’s back.</p>
+        <p><strong>The app is temporarily unavailable.</strong> That includes sign-in and new workspaces. Check the live status page below for current availability and updates.</p>
         <p>The public site and free tools are still available. You can build an onboarding checklist or edit a client image without an account.</p>
         <a class="button" href="/tools/">Explore free tools</a>
       </div>
       <div data-app-operational-copy hidden={appUnavailable}>
         <p>The Retainr app is available.</p>
         <div class="hero-actions">
-          <a class="button" href={loginUrl}>Log in</a>
-          <a class="button ghost" href={signupUrl}>Create a workspace</a>
+          <a class="button" href="https://app.retainr.io/login">Log in</a>
+          <a class="button ghost" href="https://app.retainr.io/signup">Create a workspace</a>
         </div>
       </div>
     </div>
