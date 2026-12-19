@@ -3,6 +3,7 @@ import { freeTools } from "@/data/freeTools";
 // Clear this after production sign-in and sign-up pass end-to-end checks.
 export const appUnavailable = true;
 export const appStatusPath = "/app-status/";
+export const appStatusPageUrl = "https://status.retainr.io/";
 export const signupUrl = appUnavailable ? appStatusPath : "https://app.retainr.io/signup";
 export const loginUrl = appUnavailable ? appStatusPath : "https://app.retainr.io/login";
 export const signupLabel = appUnavailable ? "App status" : "Start free forever";

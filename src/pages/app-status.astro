@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { appStatusPath, appUnavailable, loginUrl, signupUrl } from "@/data/site";
+import { appStatusPageUrl, appStatusPath, appUnavailable, loginUrl, signupUrl } from "@/data/site";
 ---
 
 <BaseLayout
@@ -12,21 +12,20 @@ import { appStatusPath, appUnavailable, loginUrl, signupUrl } from "@/data/site"
   <section class="section" aria-labelledby="status-title">
     <div class="container status-copy">
       <h1 id="status-title">Retainr app status</h1>
-      {appUnavailable ? (
-        <>
-          <p><strong>The app is temporarily unavailable.</strong> That includes sign-in and new workspaces. We’re working on restoring access and will update this page when it’s back.</p>
-          <p>The public site and free tools are still available. You can build an onboarding checklist or edit a client image without an account.</p>
-          <a class="button" href="/tools/">Explore free tools</a>
-        </>
-      ) : (
-        <>
-          <p>The Retainr app is available.</p>
-          <div class="hero-actions">
-            <a class="button" href={loginUrl}>Log in</a>
-            <a class="button ghost" href={signupUrl}>Create a workspace</a>
-          </div>
-        </>
-      )}
+      <p data-app-status-live role="status" aria-live="polite">Checking live service status…</p>
+      <p><a href={appStatusPageUrl} target="_blank" rel="noopener noreferrer">View the live status page at status.retainr.io</a></p>
+      <div data-app-unavailable-copy hidden={!appUnavailable}>
+        <p><strong>The app is temporarily unavailable.</strong> That includes sign-in and new workspaces. We’re working on restoring access and will update this page when it’s back.</p>
+        <p>The public site and free tools are still available. You can build an onboarding checklist or edit a client image without an account.</p>
+        <a class="button" href="/tools/">Explore free tools</a>
+      </div>
+      <div data-app-operational-copy hidden={appUnavailable}>
+        <p>The Retainr app is available.</p>
+        <div class="hero-actions">
+          <a class="button" href={loginUrl}>Log in</a>
+          <a class="button ghost" href={signupUrl}>Create a workspace</a>
+        </div>
+      </div>
     </div>
   </section>
 </BaseLayout>

@@ -6,7 +6,7 @@ import BuilderCard from "@/components/BuilderCard.astro";
 import FooterSignupForm from "@/components/FooterSignupForm.astro";
 import { comparisonLinks } from "@/data/comparisons";
 import { founder } from "@/data/founder";
-import { appStatusPath, appUnavailable, companyLinks, loginUrl, navLinks, resourceLinks, signupLabel, signupUrl, solutionLinks } from "@/data/site";
+import { appStatusPageUrl, appStatusPath, appUnavailable, companyLinks, loginUrl, navLinks, resourceLinks, signupLabel, signupUrl, solutionLinks } from "@/data/site";
 
 type Props = {
   title: string;
@@ -119,8 +119,8 @@ const organizationSchema = {
       </div>
     </header>
     {appUnavailable && currentPath !== appStatusPath.replace(/\/$/, "") && (
-      <aside class="app-outage" aria-label="Retainr app status">
-        <div class="container">The Retainr app is temporarily unavailable. <a href={appStatusPath}>Check app status</a></div>
+      <aside class="app-outage" aria-label="Retainr app status" data-app-outage>
+        <div class="container">The Retainr app is temporarily unavailable. <a href={appStatusPageUrl} target="_blank" rel="noopener noreferrer">Check live app status</a></div>
       </aside>
     )}
     <main id="main-content">
@@ -176,7 +176,7 @@ const organizationSchema = {
                   {link.label}
                 </a>
               ))}
-              <a href={appStatusPath}>Status Page</a>
+              <a href={appStatusPageUrl} target="_blank" rel="noopener noreferrer">Status Page</a>
             </div>
             <div class="social-links">
               <a href="https://x.com/Retainr_io">X</a>
@@ -196,6 +196,8 @@ const organizationSchema = {
       </div>
     </footer>
     <script>
+      import "@/scripts/app-status";
+
       const menuButton = document.querySelector<HTMLButtonElement>(".menu-button");
       const closeMenu = () => {
         document.body.classList.remove("menu-open");

@@ -104,7 +104,22 @@ let internalLinks = 0;
 let crispPages = 0;
 let footerSignupPages = 0;
 let footerToolsPages = 0;
-const outageActive = (await exists(path.join(dist, "index.html"))) && (await readFile(path.join(dist, "index.html"), "utf8")).includes('class="app-outage"');
+const homeHtml = await readFile(path.join(dist, "index.html"), "utf8");
+const appStatusHtml = await readFile(path.join(dist, "app-status/index.html"), "utf8");
+const outageActive = homeHtml.includes('class="app-outage"');
+
+if (outageActive && !homeHtml.includes('href="https://status.retainr.io/"')) {
+  failures.add("Outage notice does not link to the live Retainr status page");
+}
+if (outageActive && (!homeHtml.includes("https://status.retainr.io/") || !homeHtml.includes("index.json"))) {
+  failures.add("Outage notice is missing its live Better Stack status check");
+}
+if (!appStatusHtml.includes('data-app-status-live')) {
+  failures.add("App status page does not show the live status check");
+}
+if (!appStatusHtml.includes('href="https://status.retainr.io/"')) {
+  failures.add("App status page does not link to the Better Stack status page");
+}
 
 for (const file of htmlFiles) {
   const html = await readFile(file, "utf8");
