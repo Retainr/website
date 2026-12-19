@@ -19,12 +19,14 @@ type StatusPagePayload = {
   included?: StatusResource[];
 };
 
-const getAppUnavailable = (payload: unknown): boolean | null => {
-  if (!payload || typeof payload !== "object") return null;
+type AppStatus = "operational" | "unavailable" | "unmonitored" | "unknown";
+
+const getAppStatus = (payload: unknown): AppStatus => {
+  if (!payload || typeof payload !== "object") return "unknown";
 
   const statusPage = payload as StatusPagePayload;
   const aggregateState = statusPage.data?.attributes?.aggregate_state;
-  if (typeof aggregateState !== "string") return null;
+  if (typeof aggregateState !== "string") return "unknown";
 
   const appResources = (statusPage.included ?? []).filter((resource) => {
     if (resource.type !== "status_page_resource") return false;
@@ -33,19 +35,25 @@ const getAppUnavailable = (payload: unknown): boolean | null => {
   });
 
   if (appResources.length > 0) {
-    return appResources.some((resource) => resource.attributes?.status !== "operational");
+    const appStatuses = appResources.map((resource) => resource.attributes?.status);
+    if (appStatuses.some((status) => ["downtime", "degraded", "maintenance"].includes(status ?? ""))) {
+      return "unavailable";
+    }
+    if (appStatuses.every((status) => status === "operational")) return "operational";
+    return "unmonitored";
   }
 
-  return aggregateState !== "operational";
+  if (["downtime", "degraded", "maintenance"].includes(aggregateState)) return "unavailable";
+  return "unknown";
 };
 
-const updateStatus = (appUnavailable: boolean | null): void => {
+const updateStatus = (appStatus: AppStatus): void => {
   const outageBanner = document.querySelector<HTMLElement>("[data-app-outage]");
   const liveStatus = document.querySelector<HTMLElement>("[data-app-status-live]");
   const unavailableCopy = document.querySelector<HTMLElement>("[data-app-unavailable-copy]");
   const operationalCopy = document.querySelector<HTMLElement>("[data-app-operational-copy]");
 
-  if (appUnavailable === false) {
+  if (appStatus === "operational") {
     if (outageBanner) outageBanner.hidden = true;
     if (liveStatus) liveStatus.textContent = "Retainr app services are operational.";
     if (unavailableCopy) unavailableCopy.hidden = true;
@@ -57,14 +65,16 @@ const updateStatus = (appUnavailable: boolean | null): void => {
   if (unavailableCopy) unavailableCopy.hidden = true;
   if (operationalCopy) operationalCopy.hidden = true;
 
-  if (appUnavailable === true) {
+  if (appStatus === "unavailable") {
     if (liveStatus) liveStatus.textContent = "Retainr app services are experiencing an outage or degraded service.";
     if (unavailableCopy) unavailableCopy.hidden = false;
     return;
   }
 
   if (liveStatus) {
-    liveStatus.textContent = `We couldn’t verify the live app status. Check ${STATUS_PAGE_URL} for current updates.`;
+    liveStatus.textContent = appStatus === "unmonitored"
+      ? `Better Stack is not actively monitoring Retainr’s app or API, so recovery cannot be confirmed yet. Check ${STATUS_PAGE_URL} for updates.`
+      : `We couldn’t verify the live app status. Check ${STATUS_PAGE_URL} for current updates.`;
   }
 };
 
@@ -77,10 +87,9 @@ const refreshStatus = async (): Promise<void> => {
     });
     if (!response.ok) throw new Error("Status page request failed");
 
-    const appUnavailable = getAppUnavailable(await response.json());
-    updateStatus(appUnavailable);
+    updateStatus(getAppStatus(await response.json()));
   } catch {
-    updateStatus(null);
+    updateStatus("unknown");
   }
 };
 
