@@ -114,6 +114,15 @@ if (outageActive && !homeHtml.includes('href="https://status.retainr.io/"')) {
 if (outageActive && (!homeHtml.includes("https://status.retainr.io/") || !homeHtml.includes("index.json"))) {
   failures.add("Outage notice is missing its live Better Stack status check");
 }
+if (!homeHtml.includes('data-app-signup')) {
+  failures.add("Site-wide signup recovery hook is missing");
+}
+if (!homeHtml.includes('data-app-login')) {
+  failures.add("Site-wide login recovery hook is missing");
+}
+if (!homeHtml.includes('data-footer-tools') || !homeHtml.includes('data-footer-signup')) {
+  failures.add("Footer recovery panels are missing");
+}
 if (!appStatusHtml.includes('data-app-status-live')) {
   failures.add("App status page does not show the live status check");
 }

@@ -2,6 +2,7 @@
 import { signupLabel, signupUrl } from "@/data/site";
 
 const { title = "Build a client business that does not depend on your inbox", text = "Retainr helps niche freelancers and independent experts turn services into buyable offers, guided delivery, and recurring client revenue from one branded place.", cta = signupLabel, href = signupUrl } = Astro.props;
+const isSignupLink = href === signupUrl;
 ---
 
 <section class="cta-band">
@@ -16,7 +17,7 @@ const { title = "Build a client business that does not depend on your inbox", te
       </ul>
     </div>
     <div class="cta-actions">
-      <a href={href} class="button secondary">{cta}</a>
+      <a href={href} class="button secondary" data-app-signup={isSignupLink ? "true" : undefined} data-app-signup-label={isSignupLink ? "Start free forever" : undefined}>{cta}</a>
       <a href="/pricing/" class="cta-pricing-link">See what is included →</a>
     </div>
   </div>

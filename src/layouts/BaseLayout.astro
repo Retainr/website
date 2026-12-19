@@ -110,8 +110,8 @@ const organizationSchema = {
           })}
         </nav>
         <div id="navigation-actions" class="nav-actions">
-          {!appUnavailable && <a href={loginUrl} class="button ghost">Login</a>}
-          <a href={signupUrl} class="button">{signupLabel}</a>
+          <a href={loginUrl} class="button ghost" data-app-login hidden={appUnavailable}>Login</a>
+          <a href={signupUrl} class="button" data-app-signup data-app-signup-label="Start free forever">{signupLabel}</a>
         </div>
         <button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation navigation-actions">
           <span></span>
@@ -160,8 +160,8 @@ const organizationSchema = {
               <a href="https://ambassador.retainr.io">Affiliates Program</a>
               <a href="/changelog/">Changelog</a>
               {companyLinks.map((link) => <a href={link.href}>{link.label}</a>)}
-              {!appUnavailable && <a href={loginUrl}>Log In</a>}
-              <a href={signupUrl}>{appUnavailable ? "App status" : "Sign Up"}</a>
+              <a href={loginUrl} data-app-login hidden={appUnavailable}>Log In</a>
+              <a href={signupUrl} data-app-signup data-app-signup-label="Sign Up">{appUnavailable ? "App status" : "Sign Up"}</a>
             </div>
           </div>
           <div class="footer-col">
