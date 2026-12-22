@@ -46,7 +46,11 @@ const getAppStatus = (payload: unknown): AppStatus => {
     if (appStatuses.some((status) => ["downtime", "degraded", "maintenance"].includes(status ?? ""))) {
       return "unavailable";
     }
-    if (appStatuses.every((status) => status === "operational")) return "operational";
+    const names = appResources.map((resource) => (resource.attributes?.public_name ?? "")
+      .replace(/[^\p{L}\p{N}]+/gu, " ").trim().toLowerCase());
+    const hasApp = names.some((name) => ["app", "dashboard", "retainr app", "retainr dashboard"].includes(name));
+    const hasApi = names.some((name) => ["api", "retainr api"].includes(name));
+    if (hasApp && hasApi && appStatuses.every((status) => status === "operational")) return "operational";
     return "unmonitored";
   }
 
@@ -54,7 +58,7 @@ const getAppStatus = (payload: unknown): AppStatus => {
   return "unknown";
 };
 
-const withSignupDestination = (href: string, destination: string): string => {
+const withDestination = (href: string, destination: string): string => {
   const source = new URL(href, window.location.origin);
   const target = new URL(destination);
   target.search = source.search;
@@ -62,25 +66,33 @@ const withSignupDestination = (href: string, destination: string): string => {
   return target.toString();
 };
 
+const getFallbackHref = (link: HTMLAnchorElement): string => {
+  const currentHref = link.getAttribute("href") ?? "";
+  if (link.dataset.appFallbackHref) return link.dataset.appFallbackHref;
+  if (currentHref.startsWith(APP_STATUS_PATH)) return currentHref;
+  if (currentHref.startsWith(APP_SIGNUP_URL) || currentHref.startsWith(APP_LOGIN_URL)) {
+    const current = new URL(currentHref);
+    return `${APP_STATUS_PATH}${current.search}${current.hash}`;
+  }
+  return APP_STATUS_PATH;
+};
+
 const updateAppAccess = (operational: boolean): void => {
-  const signupLinks = document.querySelectorAll<HTMLAnchorElement>("[data-app-signup]");
-  const loginLinks = document.querySelectorAll<HTMLAnchorElement>("[data-app-login]");
+  const signupLinks = document.querySelectorAll<HTMLAnchorElement>(
+    `[data-app-signup], a[href^="${APP_SIGNUP_URL}"], a[href^="${APP_STATUS_PATH}"]:not([data-app-login])`,
+  );
+  const loginLinks = document.querySelectorAll<HTMLAnchorElement>(
+    `[data-app-login], a[href^="${APP_LOGIN_URL}"]`,
+  );
   const signupForms = document.querySelectorAll<HTMLFormElement>("[data-app-signup-form]");
   const footerTools = document.querySelector<HTMLElement>("[data-footer-tools]");
   const footerSignup = document.querySelector<HTMLElement>("[data-footer-signup]");
 
-  document.querySelectorAll<HTMLAnchorElement>(`a[href^="${APP_STATUS_PATH}"], a[data-app-entry]`).forEach((link) => {
-    const fallbackHref = link.dataset.appFallbackHref ?? link.getAttribute("href") ?? APP_STATUS_PATH;
-    link.dataset.appEntry = "true";
-    link.dataset.appFallbackHref = fallbackHref;
-    link.href = operational ? withSignupDestination(fallbackHref, APP_SIGNUP_URL) : fallbackHref;
-  });
-
   signupLinks.forEach((link) => {
-    const fallbackHref = link.dataset.appFallbackHref ?? link.getAttribute("href") ?? APP_STATUS_PATH;
+    const fallbackHref = getFallbackHref(link);
     link.dataset.appEntry = "true";
     link.dataset.appFallbackHref = fallbackHref;
-    link.href = operational ? withSignupDestination(fallbackHref, APP_SIGNUP_URL) : fallbackHref;
+    link.href = operational ? withDestination(fallbackHref, APP_SIGNUP_URL) : fallbackHref;
     const label = link.dataset.appSignupLabel;
     const fallbackLabel = link.dataset.appFallbackLabel ?? link.textContent ?? "";
     link.dataset.appFallbackLabel = fallbackLabel;
@@ -88,10 +100,11 @@ const updateAppAccess = (operational: boolean): void => {
   });
 
   loginLinks.forEach((link) => {
+    link.dataset.appLogin = "true";
     link.hidden = !operational;
-    const fallbackHref = link.dataset.appFallbackHref ?? link.getAttribute("href") ?? APP_STATUS_PATH;
+    const fallbackHref = getFallbackHref(link);
     link.dataset.appFallbackHref = fallbackHref;
-    link.href = operational ? APP_LOGIN_URL : fallbackHref;
+    link.href = operational ? withDestination(fallbackHref, APP_LOGIN_URL) : fallbackHref;
   });
   signupForms.forEach((form) => {
     form.action = operational ? APP_SIGNUP_URL : APP_STATUS_PATH;

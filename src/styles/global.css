@@ -74,6 +74,15 @@ body.menu-open {
   text-align: center;
 }
 
+[data-app-outage][hidden],
+[data-app-login][hidden],
+[data-footer-tools][hidden],
+[data-footer-signup][hidden],
+[data-app-unavailable-copy][hidden],
+[data-app-operational-copy][hidden] {
+  display: none !important;
+}
+
 .app-outage a {
   color: inherit;
   font-weight: 800;

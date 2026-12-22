@@ -106,12 +106,17 @@ let footerSignupPages = 0;
 let footerToolsPages = 0;
 const homeHtml = await readFile(path.join(dist, "index.html"), "utf8");
 const appStatusHtml = await readFile(path.join(dist, "app-status/index.html"), "utf8");
-const outageActive = homeHtml.includes('class="app-outage"');
+const outageNotice = homeHtml.match(/<aside\b[^>]*class="app-outage"[^>]*>/)?.[0] ?? "";
+const outageActive = Boolean(outageNotice) && !/\shidden(?:=|\s|>)/.test(outageNotice);
+const layoutScript = homeHtml.match(/<script[^>]+src="(\/_astro\/BaseLayout[^"/]+\.js)"/)?.[1];
+const layoutBundle = layoutScript && await exists(path.join(dist, layoutScript))
+  ? await readFile(path.join(dist, layoutScript), "utf8")
+  : "";
 
-if (outageActive && !homeHtml.includes('href="https://status.retainr.io/"')) {
+if (!outageNotice || !homeHtml.includes('href="https://status.retainr.io/"')) {
   failures.add("Outage notice does not link to the live Retainr status page");
 }
-if (outageActive && (!homeHtml.includes("https://status.retainr.io/") || !homeHtml.includes("index.json"))) {
+if (!outageNotice || !layoutBundle.includes("https://status.retainr.io/") || !layoutBundle.includes("index.json") || !layoutBundle.includes("aggregate_state")) {
   failures.add("Outage notice is missing its live Better Stack status check");
 }
 if (!homeHtml.includes('data-app-signup')) {
@@ -126,8 +131,11 @@ if (!homeHtml.includes('data-footer-tools') || !homeHtml.includes('data-footer-s
 if (!appStatusHtml.includes('data-app-status-live')) {
   failures.add("App status page does not show the live status check");
 }
-if (!appStatusHtml.includes('data-app-operational-copy hidden')) {
+if (outageActive && !appStatusHtml.includes('data-app-operational-copy hidden')) {
   failures.add("App status page exposes recovery links before the app is operational");
+}
+if (!outageActive && !appStatusHtml.includes('data-app-unavailable-copy hidden')) {
+  failures.add("App status page keeps outage copy visible after the app is operational");
 }
 if (!appStatusHtml.includes('href="https://status.retainr.io/"')) {
   failures.add("App status page does not link to the Better Stack status page");
