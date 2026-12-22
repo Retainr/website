@@ -15,9 +15,15 @@ import { appStatusPageUrl, appStatusPath, appUnavailable } from "@/data/site";
       <p data-app-status-live role="status" aria-live="polite">Checking live service status…</p>
       <p><a href={appStatusPageUrl} target="_blank" rel="noopener noreferrer">View the live status page at status.retainr.io</a></p>
       <div data-app-unavailable-copy hidden={!appUnavailable}>
-        <p><strong>The app is temporarily unavailable.</strong> That includes sign-in and new workspaces. Check the live status page below for current availability and updates.</p>
-        <p>The public site and free tools are still available. You can build an onboarding checklist or edit a client image without an account.</p>
-        <a class="button" href="/tools/">Explore free tools</a>
+        <p><strong>The app is temporarily unavailable.</strong> That includes sign-in and new workspaces. Check the live status page above for current availability and updates.</p>
+      </div>
+      <div class="status-free-tools">
+        <h2>Keep your client work moving</h2>
+        <p>The public site and free tools are available without an account. Plan an engagement, prepare an onboarding checklist, or edit a client image in your browser.</p>
+        <div class="hero-actions">
+          <a class="button" href="/tools/client-workflow-blueprint/">Build a client workflow</a>
+          <a class="button ghost" href="/tools/">Explore all free tools</a>
+        </div>
       </div>
       <div data-app-operational-copy hidden={appUnavailable}>
         <p>The Retainr app is available.</p>
@@ -34,4 +40,5 @@ import { appStatusPageUrl, appStatusPath, appUnavailable } from "@/data/site";
   .status-copy { max-width: 48rem; }
   h1 { font-size: clamp(2.5rem, 7vw, 5rem); line-height: 1; }
   p { max-width: 55ch; }
+  .status-free-tools { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
 </style>
