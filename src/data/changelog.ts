@@ -15,9 +15,30 @@ export type ChangelogEntry = {
 export const changelogEntryId = (entry: ChangelogEntry) =>
   `release-${entry.date}-${entry.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
 
-export const changelogReviewedThrough = "828765074d7883843396ac34204c7c91dbc8a71a";
+export const changelogReviewedThrough = "298b209550a94825513cd5c41b325256cca46f86";
 
 export const changelogEntries: ChangelogEntry[] = [
+  {
+    date: "2026-12-23",
+    kind: "improved",
+    title: "Find live service updates and free tools in one place",
+    summary: "The app status page checks the live service report and keeps practical client-work resources available while recovery is uncertain.",
+    details: [
+      "Follow the live status report and see whether the app and API are monitored and reporting availability.",
+      "Open the Client Workflow Blueprint or browse all free tools directly from the status page.",
+    ],
+    source: {
+      repository: "website",
+      commits: [
+        "ce0369f996712c465b92865d5d6aef770cd5a932",
+        "37702fb5c502d5451390ae0264a206ae6634a7d3",
+        "05247a142c90969dbd1c238d6a3aa687d53f424c",
+        "bdb1b5045cfbc7c893e6e6ab9167ced741d89e73",
+        "3ead1433625ceb447ec3a031302ed6023685fa74",
+        "298b209550a94825513cd5c41b325256cca46f86",
+      ],
+    },
+  },
   {
     date: "2026-12-16",
     kind: "improved",
