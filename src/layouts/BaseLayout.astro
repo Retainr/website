@@ -120,7 +120,7 @@ const organizationSchema = {
     </header>
     {currentPath !== appStatusPath.replace(/\/$/, "") && (
       <aside class="app-outage" aria-label="Retainr app status" data-app-outage hidden={!appUnavailable}>
-        <div class="container">The Retainr app is temporarily unavailable. <a href={appStatusPageUrl} target="_blank" rel="noopener noreferrer">Check live app status</a></div>
+        <div class="container"><span data-app-outage-message>The Retainr app is temporarily unavailable.</span> <a href={appStatusPath}>Check app status</a></div>
       </aside>
     )}
     <main id="main-content">
