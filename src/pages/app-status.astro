@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { appStatusPageUrl, appStatusPath, appUnavailable } from "@/data/site";
+import { appStatusPageUrl, appStatusPath } from "@/data/site";
 ---
 
 <BaseLayout
@@ -14,7 +14,7 @@ import { appStatusPageUrl, appStatusPath, appUnavailable } from "@/data/site";
       <h1 id="status-title">Retainr app status</h1>
       <p data-app-status-live role="status" aria-live="polite">Checking live service status…</p>
       <p><a href={appStatusPageUrl} target="_blank" rel="noopener noreferrer">View the live status page at status.retainr.io</a></p>
-      <div data-app-unavailable-copy hidden={!appUnavailable}>
+      <div data-app-unavailable-copy hidden>
         <p><strong>The app is temporarily unavailable.</strong> That includes sign-in and new workspaces. Check the live status page above for current availability and updates.</p>
       </div>
       <div class="status-free-tools">
@@ -25,7 +25,7 @@ import { appStatusPageUrl, appStatusPath, appUnavailable } from "@/data/site";
           <a class="button ghost" href="/tools/">Explore all free tools</a>
         </div>
       </div>
-      <div data-app-operational-copy hidden={appUnavailable}>
+      <div data-app-operational-copy hidden>
         <p>The Retainr app is available.</p>
         <div class="hero-actions">
           <a class="button" href="https://app.retainr.io/login">Log in</a>

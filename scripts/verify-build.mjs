@@ -131,10 +131,10 @@ if (!homeHtml.includes('data-footer-tools') || !homeHtml.includes('data-footer-s
 if (!appStatusHtml.includes('data-app-status-live')) {
   failures.add("App status page does not show the live status check");
 }
-if (outageActive && !appStatusHtml.includes('data-app-operational-copy hidden')) {
+if (!appStatusHtml.includes('data-app-operational-copy hidden')) {
   failures.add("App status page exposes recovery links before the app is operational");
 }
-if (!outageActive && !appStatusHtml.includes('data-app-unavailable-copy hidden')) {
+if (!appStatusHtml.includes('data-app-unavailable-copy hidden')) {
   failures.add("App status page keeps outage copy visible after the app is operational");
 }
 if (!appStatusHtml.includes('href="https://status.retainr.io/"')) {

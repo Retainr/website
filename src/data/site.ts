@@ -1,7 +1,7 @@
 import { freeTools } from "@/data/freeTools";
 
-// Clear this after production sign-in and sign-up pass end-to-end checks.
-export const appUnavailable = true;
+// The live status feed controls the outage notice in the browser.
+export const appUnavailable = false;
 export const appStatusPath = "/app-status/";
 export const appStatusPageUrl = "https://status.retainr.io/";
 export const signupUrl = appUnavailable ? appStatusPath : "https://app.retainr.io/signup";

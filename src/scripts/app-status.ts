@@ -79,7 +79,7 @@ const getFallbackHref = (link: HTMLAnchorElement): string => {
 
 const updateAppAccess = (operational: boolean): void => {
   const signupLinks = document.querySelectorAll<HTMLAnchorElement>(
-    `[data-app-signup], a[href^="${APP_SIGNUP_URL}"], a[href^="${APP_STATUS_PATH}"]:not([data-app-login])`,
+    `[data-app-signup], a[href^="${APP_SIGNUP_URL}"]`,
   );
   const loginLinks = document.querySelectorAll<HTMLAnchorElement>(
     `[data-app-login], a[href^="${APP_LOGIN_URL}"]`,
@@ -118,17 +118,17 @@ const updateStatus = (appStatus: AppStatus): void => {
   const liveStatus = document.querySelector<HTMLElement>("[data-app-status-live]");
   const unavailableCopy = document.querySelector<HTMLElement>("[data-app-unavailable-copy]");
   const operationalCopy = document.querySelector<HTMLElement>("[data-app-operational-copy]");
-  updateAppAccess(appStatus === "operational");
+  // An absent monitor cannot establish an outage. Keep normal entry points available.
+  updateAppAccess(appStatus !== "unavailable");
+  if (outageBanner) outageBanner.hidden = appStatus !== "unavailable";
 
   if (appStatus === "operational") {
-    if (outageBanner) outageBanner.hidden = true;
     if (liveStatus) liveStatus.textContent = "Retainr app services are operational.";
     if (unavailableCopy) unavailableCopy.hidden = true;
     if (operationalCopy) operationalCopy.hidden = false;
     return;
   }
 
-  if (outageBanner) outageBanner.hidden = false;
   if (unavailableCopy) unavailableCopy.hidden = true;
   if (operationalCopy) operationalCopy.hidden = true;
 
