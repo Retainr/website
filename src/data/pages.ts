@@ -1041,19 +1041,19 @@ export const pages: MarketingPage[] = [
     description:
       "Contact Retainr for product questions, support, partnerships, affiliate inquiries, and creator workflow feedback.",
     eyebrow: "Contact",
-    hero: "Talk to Retainr about building your creator revenue system",
+    hero: "Get help with your client handover",
     subhero:
-      "Have a product question, partnership idea, support need, or niche workflow you want Retainr to support? Start here.",
+      "Ask about a self-hosted installation, an existing hosted workspace or a partnership.",
     image: "/assets/dashboard-hero.png",
     sections: [
       {
-        title: "Product and free-access questions",
+        title: "A one-time self-hosted handover",
         body:
-          "Retainr is free forever, so the best setup begins with the offer you want to launch rather than a plan choice. Start with one package, one onboarding flow, and one useful recurring continuation.",
-        points: ["Free access", "Setup questions", "Creator use cases", "Feature availability"],
+          "Tell me where you want to run Retainr, when your first client handover is due and what you want help with. A scoped setup can cover one installation, a sample request through approval, and a backup restored on your infrastructure. We agree the deliverables and fee before work begins. You keep the keys and recovery instructions.",
+        points: ["Your hosting environment", "Handover date", "Requested deliverables"],
       },
       {
-        title: "Support and account help",
+        title: "Existing hosted workspace support",
         body:
           "For product support, use the in-site chat or support links so the Retainr team can route your request. Include your account email, the client workflow affected, and any screenshots or reproduction steps.",
         points: ["Crisp support chat", "Account context", "Workflow details", "Expected outcome"],
