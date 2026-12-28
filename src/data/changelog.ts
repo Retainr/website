@@ -15,9 +15,32 @@ export type ChangelogEntry = {
 export const changelogEntryId = (entry: ChangelogEntry) =>
   `release-${entry.date}-${entry.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
 
-export const changelogReviewedThrough = "298b209550a94825513cd5c41b325256cca46f86";
+export const changelogReviewedThrough = "baddc8897e07149527ec8474f98ad72b275da3cc";
 
 export const changelogEntries: ChangelogEntry[] = [
+  {
+    date: "2026-12-29",
+    kind: "improved",
+    title: "Choose the right self-hosted release for your handover",
+    summary: "The installation guide now explains how to find and verify the packaged alpha. Existing portal owners can follow their own release history.",
+    details: [
+      "Follow a booking-page request from quote to delivery in the public walkthrough, then try the alpha locally with Node.js 24.",
+      "Download the release ZIP and SHA256SUMS together and check the archive before extracting it.",
+      "Choose the Atom feed for your installation. The current alpha starts with a fresh database and has a separate release history from the earlier portal.",
+    ],
+    source: {
+      repository: "website",
+      commits: [
+        "c02216234cb1f0a75b2fdfddf913a168f3889f80",
+        "2252aee86a9ab3a97adbeeca8c558757181c81c1",
+        "500a590768cd45e291c259c3ffb391bd580ee8ec",
+        "0ed10cfcc06f0c40ce43d4f8e3905c18d427fdcd",
+        "bf10938f680ede71e3a4ab51331dc7abb89fb2b5",
+        "5377a1e470e27eff5c9fed21bbb30f6df89cc3df",
+        "baddc8897e07149527ec8474f98ad72b275da3cc",
+      ],
+    },
+  },
   {
     date: "2026-12-23",
     kind: "improved",
