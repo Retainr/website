@@ -1,0 +1,62 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const repo = "https://github.com/Retainr/retainr-self-hosted";
+const description = "Run a private website handover portal on your own server. Follow a client request from scope to quote, approval, delivery and a monthly maintenance report.";
+const software = {
+  "@context": "https://schema.org",
+  "@type": ["SoftwareApplication", "SoftwareSourceCode"],
+  "@id": "https://www.retainr.io/self-hosted/#software",
+  name: "Retainr Self-Hosted",
+  url: "https://www.retainr.io/self-hosted/",
+  description,
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Cross-platform",
+  runtimePlatform: "Node.js 24",
+  programmingLanguage: "JavaScript",
+  codeRepository: repo,
+  downloadUrl: repo + "/releases",
+  license: repo + "/blob/main/LICENSE",
+  isAccessibleForFree: true,
+};
+---
+<BaseLayout title="Self-Hosted Client Portal for Website Handovers | Retainr" description={description} path="/self-hosted/">
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(software)}></script>
+  <article class="section">
+    <div class="container guide">
+      <h1>A self-hosted client portal for website handovers</h1>
+      <p>Retainr Self-Hosted helps freelance developers and small agencies agree on maintenance scope with a client, quote changes and report what they delivered. The free MIT-licensed portal stores records in SQLite on infrastructure you control.</p>
+
+      <h2>What happens when a client asks for a change?</h2>
+      <p>Suppose a client asks you to add a booking page after launch. Open the agreed scope together. If the booking page needs a separate quote, record the price and let the client approve it in their private portal. Mark the work as started when you begin and delivered when the page is ready. At month end, the report can show what shipped and which requests are still open.</p>
+      <p><a href="https://retainr.github.io/retainr-self-hosted/">Walk through the booking-page example</a> without creating an account.</p>
+
+      <h2>How do I try the current alpha?</h2>
+      <ol>
+        <li>Download and extract the <a href={repo + "/releases"}>Retainr Self-Hosted alpha release</a> on your computer.</li>
+        <li>With Node.js 24, run <code>node scripts/check-install.mjs</code> from the extracted directory, then <code>node app.mjs</code>. Open <code>http://127.0.0.1:8184</code>.</li>
+        <li>Use the owner key from <code>state/owner.key</code> to create a handover. Try the client view in a separate browser session. Before inviting a real client, configure HTTPS and rehearse restoring a backup.</li>
+      </ol>
+      <p>The <a href={repo + "#readme"}>installation and recovery guide</a> also covers Docker. An agent can use the <a href={repo + "/tree/main/.agents/skills/retainr-self-hosted-deployment"}>deployment skill</a> on your infrastructure.</p>
+
+      <h2>What does it cost, and who keeps the data?</h2>
+      <p>The core and the manual Care Plan reporting example are free. You control the database, backups and access keys. You cover any hosting or domain costs you choose. You can run the core offline without a Retainr account or subscription.</p>
+      <p><a href="/pricing/">See core pricing and the proposed paid extensions</a>.</p>
+
+      <h2>Which GitHub repository should I use?</h2>
+      <p>Use <a href={repo}>Retainr/retainr-self-hosted</a> for the current independent alpha. <a href="https://github.com/Retainr/self-hosted">Retainr/self-hosted</a> contains the earlier implementation. The alpha starts with a fresh database and does not provide a full migration from that earlier portal.</p>
+
+      <h2>Try one real handover</h2>
+      <p>We’re looking for three developers to test the alpha. Try one client request from quote through delivery, then tell us where you got stuck and how long the report took. Keep client names, private links and project records out of public feedback.</p>
+      <a class="button" href={repo + "/issues/2"}>Join the developer pilot</a>
+    </div>
+  </article>
+</BaseLayout>
+<style>
+  .guide { max-width: 48rem; }
+  .guide h1 { line-height: 1.1; }
+  .guide h2 { margin: 2rem 0 .5rem; }
+  .guide p, .guide li { line-height: 1.7; }
+  .guide ol { padding-inline-start: 1.5rem; }
+  .guide a:not(.button) { text-decoration: underline; text-underline-offset: .15em; }
+</style>

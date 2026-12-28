@@ -27,8 +27,12 @@ The self-hosted workflow covers service scope, private client requests, quotes, 
 
 The original hosted workspace has its own signup, features and access terms. Its payment processing, mobile apps and white-label capabilities belong to that separate product.
 
+For new installations use Retainr/retainr-self-hosted. Retainr/self-hosted is the earlier implementation with its own releases. Full migration of its databases is outside the alpha.
+
 ## Install and evaluate Retainr Self-Hosted
 
+${link("/self-hosted/", "Self-hosted client handover portal", "Current alpha, worked example, local installation, data ownership and pilot.")}
+${externalLink("https://retainr.github.io/retainr-self-hosted/", "Booking-page walkthrough", "Read-only example of a client request moving from quote to delivery.")}
 ${externalLink("https://github.com/Retainr/retainr-self-hosted/releases", "MIT alpha releases", "Download the independent client portal.")}
 ${externalLink("https://github.com/Retainr/retainr-self-hosted#readme", "Installation guide", "Set up a portal and build a service blueprint on your own machine.")}
 ${externalLink("https://github.com/Retainr/retainr-self-hosted/issues/2", "Developer handover pilot", "Volunteer to test installation and reporting during a real website handover.")}
@@ -91,7 +95,7 @@ ${link(skillsGuide.pdfPath, "Download the Retainr freelance skills workbook", "C
 ## Trust and Support
 
 ${link("/case-studies/", "Freelancer workflow examples", "Scenario-based specialist workflows presented without fabricated customer or performance claims.")}
-${link("/about-retainr/", `About Retainr and ${founder.name}`, "The founder story, why Retainr is independently built, and why every feature is free forever.")}
+${link("/about-retainr/", `About Retainr and ${founder.name}`, "The founder story, why Retainr is independently built, and the origins of the product.")}
 ${link("/contact/", "Contact Retainr", "Routes for product, support, partnership, privacy, and account enquiries.")}
 ${link("/privacy-policy/", "Privacy Policy", "How Retainr handles website and service information, cookies, service providers, user choices, and privacy requests.")}
 ${link("/terms-conditions/", "Terms of Service", "Terms governing access to Retainr websites, applications, and services.")}

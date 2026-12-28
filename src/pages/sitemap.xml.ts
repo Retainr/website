@@ -12,7 +12,8 @@ const siteUpdatedAt = "2026-12-13";
 const changelogUpdatedAt = changelogEntries[0]?.date ?? siteUpdatedAt;
 
 const entries = new Map<string, string>([
-  ["/", siteUpdatedAt],
+  ["/", "2026-12-28"],
+  ["/self-hosted/", "2026-12-28"],
   ["/pricing/", siteUpdatedAt],
   ["/changelog/", changelogUpdatedAt],
   ["/niches/", siteUpdatedAt],
