@@ -33,7 +33,8 @@ const software = {
 
       <h2>How do I try the current alpha?</h2>
       <ol>
-        <li>Download and extract the <a href={repo + "/releases"}>Retainr Self-Hosted alpha release</a> on your computer.</li>
+        <li>Open the <a href={repo + "/releases"}>alpha releases</a>. Under Assets, save the ZIP named <code>retainr-self-hosted-…zip</code> and <code>SHA256SUMS</code> from the same release in a new folder. Skip GitHub’s automatic source archives.</li>
+        <li>Check the ZIP in that folder with <code>shasum -a 256 -c SHA256SUMS</code> on macOS or <code>sha256sum -c SHA256SUMS</code> on Linux. Extract it once the check reports <code>OK</code> for that file.</li>
         <li>With Node.js 24, run <code>node scripts/check-install.mjs</code> from the extracted directory, then <code>node app.mjs</code>. Open <code>http://127.0.0.1:8184</code>.</li>
         <li>Use the owner key from <code>state/owner.key</code> to create a handover. Try the client view in a separate browser session. Before inviting a real client, configure HTTPS and rehearse restoring a backup.</li>
       </ol>
@@ -44,7 +45,8 @@ const software = {
       <p><a href="/pricing/">See core pricing and the proposed paid extensions</a>.</p>
 
       <h2>Which GitHub repository should I use?</h2>
-      <p>Use <a href={repo}>Retainr/retainr-self-hosted</a> for the current independent alpha. <a href="https://github.com/Retainr/self-hosted">Retainr/self-hosted</a> contains the earlier implementation. The alpha starts with a fresh database and does not provide a full migration from that earlier portal.</p>
+      <p>For a new handover, start with <a href={repo}>Retainr/retainr-self-hosted</a>. The alpha creates a fresh database. Keep any existing portal separate, as the alpha cannot migrate all its records.</p>
+      <p>Already running <a href="https://github.com/Retainr/self-hosted">Retainr/self-hosted</a>? Use the <a href="https://github.com/Retainr/self-hosted/releases">earlier portal’s releases</a> and the recovery instructions included with your version. <a href="/changelog/">Follow updates for either version</a>.</p>
 
       <h2>Try one real handover</h2>
       <p>We’re looking for three developers to test the alpha. Try one client request from quote through delivery, then tell us where you got stuck and how long the report took. Keep client names, private links and project records out of public feedback.</p>
@@ -58,5 +60,6 @@ const software = {
   .guide h2 { margin: 2rem 0 .5rem; }
   .guide p, .guide li { line-height: 1.7; }
   .guide ol { padding-inline-start: 1.5rem; }
+  .guide code, .guide a { overflow-wrap: anywhere; }
   .guide a:not(.button) { text-decoration: underline; text-underline-offset: .15em; }
 </style>

@@ -1,6 +1,5 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import CtaBand from "@/components/CtaBand.astro";
 import { changelogEntries, changelogEntryId } from "@/data/changelog";
 
 const dateFormatter = new Intl.DateTimeFormat("en-GB", {
@@ -35,8 +34,10 @@ const kindLabels = {
           <span aria-hidden="true">✦</span>
           <strong>Maintained by the Retainr AI changelog bot</strong>
           <small>Recent commits are reviewed, grouped, verified, and published after the site checks pass.</small>
-          <a href="/changelog.xml">Follow all website and product updates (RSS)</a>
-          <a href="https://github.com/Retainr/retainr-self-hosted/releases.atom">Subscribe to self-hosted releases (Atom)</a>
+          <a href="/changelog.xml">Subscribe to this changelog (RSS)</a>
+          <div><a href="https://github.com/Retainr/retainr-self-hosted/releases">Current self-hosted alpha releases</a> · <a href="https://github.com/Retainr/retainr-self-hosted/releases.atom">Alpha feed (Atom)</a></div>
+          <div><a href="https://github.com/Retainr/self-hosted/releases">Earlier portal releases</a> · <a href="https://github.com/Retainr/self-hosted/releases.atom">Earlier portal feed (Atom)</a></div>
+          <a href="/self-hosted/">Which version should I install?</a>
         </div>
       </div>
     </div>
@@ -73,8 +74,16 @@ const kindLabels = {
     </div>
   </section>
 
-  <CtaBand
-    title="Use the latest Retainr, free forever"
-    text="Create a workspace and bring packages, onboarding, delivery, support, and recurring client work into one branded system."
-  />
 </BaseLayout>
+
+<style>
+  .changelog-bot-note > :is(a, div) {
+    grid-column: 2;
+    padding-block: .4rem;
+  }
+
+  .changelog-bot-note a {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+</style>
