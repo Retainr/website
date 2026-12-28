@@ -29,9 +29,9 @@ The original hosted workspace has its own signup, features and access terms. Its
 
 ## Install and evaluate Retainr Self-Hosted
 
-${externalLink("https://github.com/Retainr/self-hosted/releases/latest", "Latest MIT release", "Download the independent client portal.")}
-${externalLink("https://retainr.github.io/self-hosted/", "Installation guide", "Set up a portal and build a service blueprint on your own machine.")}
-${externalLink("https://github.com/Retainr/self-hosted/issues/1", "Developer handover pilot", "Volunteer to test installation and reporting during a real website handover.")}
+${externalLink("https://github.com/Retainr/retainr-self-hosted/releases", "MIT alpha releases", "Download the independent client portal.")}
+${externalLink("https://github.com/Retainr/retainr-self-hosted#readme", "Installation guide", "Set up a portal and build a service blueprint on your own machine.")}
+${externalLink("https://github.com/Retainr/retainr-self-hosted/issues/2", "Developer handover pilot", "Volunteer to test installation and reporting during a real website handover.")}
 
 ## Essential Product Pages
 
