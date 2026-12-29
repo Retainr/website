@@ -28,10 +28,11 @@ const software = {
       <p>Retainr Self-Hosted helps freelance developers and small agencies agree on maintenance scope with a client, quote changes and report what they delivered. The free MIT-licensed portal stores records in SQLite on infrastructure you control.</p>
 
       <h2>What happens when a client asks for a change?</h2>
-      <p>Suppose a client asks you to add a booking page after launch. Open the agreed scope together. If the booking page needs a separate quote, record the price and let the client approve it in their private portal. Mark the work as started when you begin and delivered when the page is ready. At month end, the report can show what shipped and which requests are still open.</p>
+      <p>Suppose a client asks you to add a booking page after launch. Open the agreed scope together. If the booking page needs a separate quote, record the price in their private portal. The client can ask a question on the request before approving the quote. A reply leaves the quote pending until the client approves it. Mark the work as started when you begin and delivered when the page is ready. At month end, the report can show what shipped and which requests are still open.</p>
       <p><a href="https://retainr.github.io/retainr-self-hosted/">Walk through the booking-page example</a> without creating an account.</p>
 
       <h2>How do I try the current alpha?</h2>
+      <p><strong>Updating an existing alpha?</strong> Back up your portal first. Follow the <a href={repo + "#readme"}>recovery instructions</a> to restore a separate copy, then try the new release on that copy. Check that the client can still open the handover and see the agreed quote before switching over.</p>
       <ol>
         <li>Open the <a href={repo + "/releases"}>alpha releases</a>. Under Assets, save the ZIP named <code>retainr-self-hosted-…zip</code> and <code>SHA256SUMS</code> from the same release in a new folder. Skip GitHub’s automatic source archives.</li>
         <li>Check the ZIP in that folder with <code>shasum -a 256 -c SHA256SUMS</code> on macOS or <code>sha256sum -c SHA256SUMS</code> on Linux. Extract it once the check reports <code>OK</code> for that file.</li>
