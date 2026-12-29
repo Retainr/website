@@ -15,9 +15,22 @@ export type ChangelogEntry = {
 export const changelogEntryId = (entry: ChangelogEntry) =>
   `release-${entry.date}-${entry.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
 
-export const changelogReviewedThrough = "c0483a06e04b1eaa5620dde653a71bdc03d3241e";
+export const changelogReviewedThrough = "571faeb9f0ebadf52946659c516da791e2332899";
 
 export const changelogEntries: ChangelogEntry[] = [
+  {
+    date: "2026-12-30",
+    kind: "new",
+    title: "Quote extra work after handover",
+    summary: "Copy a reply from the Freelancer Desk when a client asks for something outside the agreed scope.",
+    details: [
+      "Fill in the fee and delivery date, then ask for approval before starting. The linked booking-page example shows how a client can ask a question while the quote stays open.",
+    ],
+    source: {
+      repository: "website",
+      commits: ["571faeb9f0ebadf52946659c516da791e2332899"],
+    },
+  },
   {
     date: "2026-12-30",
     kind: "improved",
