@@ -35,11 +35,11 @@ export const freeTools: FreeTool[] = [
     name: "Free Freelancer Client Script Desk",
     shortName: "Freelancer Client Script Desk",
     description:
-      "Adapt ready-to-copy scripts for pricing a project, starting a client, and proposing a monthly retainer, then share the exact conversation you need.",
+      "Copy and share a client message for pricing a project, starting work, quoting an extra request or proposing a monthly retainer.",
     audience: "Freelancers, consultants, coaches, and independent specialists preparing a client conversation.",
-    whenToUse: "Before sending a price, beginning a project, or suggesting the next month of work.",
+    whenToUse: "When you need to agree a price, kick off a project, handle extra work or propose a retainer.",
     action: "Open the script desk",
-    highlights: ["Three client conversations", "Copy in one click", "Direct links to each script"],
+    highlights: ["Four client conversations", "Copy in one click", "Direct links to each script"],
     format: "Interactive script tool",
   },
   {

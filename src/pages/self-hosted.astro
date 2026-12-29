@@ -27,9 +27,10 @@ const software = {
       <h1>A self-hosted client portal for website handovers</h1>
       <p>Retainr Self-Hosted helps freelance developers and small agencies agree on maintenance scope with a client, quote changes and report what they delivered. The free MIT-licensed portal stores records in SQLite on infrastructure you control.</p>
 
-      <h2>What happens when a client asks for a change?</h2>
+      <h2 id="change-request">What happens when a client asks for a change?</h2>
       <p>Suppose a client asks you to add a booking page after launch. Open the agreed scope together. If the booking page needs a separate quote, record the price in their private portal. The client can ask a question on the request before approving the quote. A reply leaves the quote pending until the client approves it. Mark the work as started when you begin and delivered when the page is ready. At month end, the report can show what shipped and which requests are still open.</p>
       <p><a href="https://retainr.github.io/retainr-self-hosted/">Walk through the booking-page example</a> without creating an account.</p>
+      <p>Need a reply for your client? <a href="/tools/freelancer-desk/#desk-extra">Copy the extra work script</a> and fill in the price, scope and delivery date.</p>
 
       <h2>How do I try the current alpha?</h2>
       <p><strong>Updating an existing alpha?</strong> Back up your portal first. Follow the <a href={repo + "#readme"}>recovery instructions</a> to restore a separate copy, then try the new release on that copy. Check that the client can still open the handover and see the agreed quote before switching over.</p>
@@ -59,6 +60,7 @@ const software = {
   .guide { max-width: 48rem; }
   .guide h1 { line-height: 1.1; }
   .guide h2 { margin: 2rem 0 .5rem; }
+  .guide h2[id] { scroll-margin-top: 7rem; }
   .guide p, .guide li { line-height: 1.7; }
   .guide ol { padding-inline-start: 1.5rem; }
   .guide code, .guide a { overflow-wrap: anywhere; }

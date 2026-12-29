@@ -321,8 +321,9 @@ const freeToolPages = [
 if (await exists(path.join(dist, "index.html"))) {
   const homepage = await readFile(path.join(dist, "index.html"), "utf8");
   const scripts = [...homepage.matchAll(/<details\b[^>]*id="(desk-[a-z]+)"[^>]*>[\s\S]*?<\/details>/g)];
-  if (scripts.length !== 3 || new Set(scripts.map(([, id]) => id)).size !== scripts.length) {
-    failures.add("Freelancer Desk must render three individually linkable scripts");
+  const scriptIds = new Set(scripts.map(([, id]) => id));
+  if (scripts.length !== 4 || !["desk-offer", "desk-kickoff", "desk-extra", "desk-renewal"].every((id) => scriptIds.has(id))) {
+    failures.add("Freelancer Desk must render all four individually linkable scripts");
   }
   if (scripts.filter(([details]) => /<details\b[^>]*\sopen(?:[\s=>])/.test(details)).length !== 1 ||
       scripts.some(([details]) => !/<summary[^>]*>[^<]+<\/summary>[\s\S]*?<blockquote[^>]*>[^<]+<\/blockquote>/.test(details))) {
