@@ -15,9 +15,22 @@ export type ChangelogEntry = {
 export const changelogEntryId = (entry: ChangelogEntry) =>
   `release-${entry.date}-${entry.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
 
-export const changelogReviewedThrough = "baddc8897e07149527ec8474f98ad72b275da3cc";
+export const changelogReviewedThrough = "c0483a06e04b1eaa5620dde653a71bdc03d3241e";
 
 export const changelogEntries: ChangelogEntry[] = [
+  {
+    date: "2026-12-30",
+    kind: "improved",
+    title: "Check an alpha upgrade before switching over",
+    summary: "The self-hosted guide now explains how to try an upgrade on a restored copy and check client access and quotes.",
+    details: [
+      "The booking-page example also shows how a client can ask a question while the quote stays open for approval.",
+    ],
+    source: {
+      repository: "website",
+      commits: ["c0483a06e04b1eaa5620dde653a71bdc03d3241e"],
+    },
+  },
   {
     date: "2026-12-29",
     kind: "improved",
