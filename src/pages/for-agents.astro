@@ -1,0 +1,33 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { deploymentSkillUrl } from "@/data/agents";
+
+const repo = "https://github.com/Retainr/retainr-self-hosted";
+const description = "Evaluate Retainr, find the deployment skill, and plan a client handover with your AI agent.";
+---
+<BaseLayout title="Use Retainr with Your AI Agent | Retainr" description={description} path="/for-agents/">
+  <article class="section">
+    <div class="container guide">
+      <h1>Use Retainr with your AI agent</h1>
+      <p>Start with the task you need to complete. These resources help you and your agent evaluate the software, plan an installation, or prepare a client workflow.</p>
+
+      <h2>Choose a starting point</h2>
+      <ul>
+        <li><strong>Evaluate the product.</strong> Read the <a href="/self-hosted/">client handover example</a> and <a href="/pricing/">pricing and owner costs</a>. Retainr Self-Hosted is MIT-licensed software that runs on your infrastructure with Node.js and SQLite. It does not require a Retainr account or subscription.</li>
+        <li><strong>Plan an installation.</strong> Use the <a href={deploymentSkillUrl}>deployment skill</a> alongside the <a href={repo + "#readme"}>installation and recovery guide</a>. The skill covers environment checks, verification, backups and recovery. Review it before asking your agent to use it.</li>
+        <li><strong>Prepare client work.</strong> Build a <a href="/tools/client-workflow-blueprint/">client workflow blueprint</a> and download its agent-ready JSON. Review the output before sharing it with your agent, especially when it contains client details.</li>
+        <li><strong>Find a specific resource.</strong> Use <a href="/llms.txt">llms.txt</a> for a text index of product information, guides and tools, or <a href="/changelog/">the changelog</a> for updates.</li>
+      </ul>
+
+      <h2>Give your agent a clear first task</h2>
+      <p>For example:</p>
+      <blockquote>
+        <p>Read https://www.retainr.io/for-agents/ and the linked deployment skill. Check whether Retainr Self-Hosted fits my client handover. Explain the trade-offs and propose a local trial with a backup and recovery check. Ask before spending money or changing production. Keep client data and access keys private.</p>
+      </blockquote>
+
+      <h2>Use the right product and installation</h2>
+      <p>For new self-hosted handovers, use <a href={repo}>Retainr/retainr-self-hosted</a>. The earlier <code>Retainr/self-hosted</code> project and the original hosted workspace have separate releases and features. Keep existing installations and their data intact.</p>
+      <p>The deployment skill is guidance for your coding agent. It does not connect this website to your private portal or grant access to client records. Your self-hosted account lives at your own installation's address.</p>
+    </div>
+  </article>
+</BaseLayout>

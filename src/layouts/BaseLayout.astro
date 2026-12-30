@@ -6,6 +6,7 @@ import BuilderCard from "@/components/BuilderCard.astro";
 import FooterSignupForm from "@/components/FooterSignupForm.astro";
 import { comparisonLinks } from "@/data/comparisons";
 import { founder } from "@/data/founder";
+import { agentLinks } from "@/data/agents";
 import { appStatusPageUrl, appStatusPath, appUnavailable, companyLinks, loginUrl, navLinks, resourceLinks, signupLabel, signupUrl, solutionLinks } from "@/data/site";
 
 type Props = {
@@ -89,6 +90,7 @@ const organizationSchema = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImage} />
     <link rel="canonical" href={canonical} />
+    <link rel="describedby" href="/llms.txt" type="text/plain" title="Retainr resource index for AI agents" />
     <link rel="alternate" type="application/rss+xml" title="Retainr changelog" href="/changelog.xml" />
     <link rel="icon" type="image/png" href="/assets/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -185,6 +187,12 @@ const organizationSchema = {
               <a href="https://www.youtube.com/@Retainr">YouTube</a>
               <a href="https://www.linkedin.com/company/retainr-io" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             </div>
+            <nav aria-label="For AI agents">
+              <h3>For AI agents</h3>
+              <div class="footer-links">
+                {agentLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+              </div>
+            </nav>
           </div>
         </div>
         <div class="footer-closing">

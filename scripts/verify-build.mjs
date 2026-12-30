@@ -14,6 +14,7 @@ const requiredFiles = [
   "app-status/index.html",
   "licenses/lucide.txt",
   "llms.txt",
+  "for-agents/index.html",
   "robots.txt",
   "sitemap.xml",
   "compare/index.html",
