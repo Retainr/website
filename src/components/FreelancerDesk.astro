@@ -40,10 +40,10 @@ const plays = [
     <div class="freelancer-headline">
       <p class="desk-label">For independent developers and small agencies</p>
       <h1 id="home-title">Free, open-source <em>client handover</em> and maintenance software.</h1>
-      <p class="desk-summary">Give clients a private place to see what’s included, request changes and approve a quote. Run Retainr on your own server and keep the project data with you.</p>
+      <p class="desk-summary">When a client asks for “one more change,” give them a clear scope, price and delivery date to approve. Keep that agreement and the finished work together in a portal you host.</p>
       <div class="desk-entry">
-        <a class="desk-primary" href="https://github.com/Retainr/retainr-self-hosted">Get Retainr Self-Hosted <span aria-hidden="true">↗</span></a>
-        <a class="desk-secondary" href="/self-hosted/">See a client handover <span aria-hidden="true">→</span></a>
+        <a class="desk-primary" href="https://retainr.github.io/retainr-self-hosted/">Try a client handover <span aria-hidden="true">↗</span></a>
+        <a class="desk-secondary" href="/self-hosted/">Install the free alpha <span aria-hidden="true">→</span></a>
       </div>
     </div>
 
@@ -55,7 +55,7 @@ const plays = [
       <p class="desk-instruction">Pick the conversation you’re about to have.</p>
       <div class="desk-plays">
         {plays.map((play) => (
-          <details id={play.id} name="freelancer-desk" open={play.id === "desk-offer"}>
+          <details id={play.id} name="freelancer-desk" open={play.id === "desk-extra"}>
             <summary>{play.label}</summary>
             <div class="desk-play">
               <h3>{play.title}</h3>
