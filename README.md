@@ -2,8 +2,6 @@
 
 Static Astro rebuild of my Webflow's `www.retainr.io` for GitHub Pages.
 
-Production publishing and the reversible Webflow cutover are documented in [DEPLOYMENT.md](./DEPLOYMENT.md).
-
 ## Commands
 
 ```bash
@@ -18,7 +16,7 @@ Update the free-forever offer in `src/config/pricing.json`. The pricing page rea
 
 ## Changelog
 
-Public release notes live in `src/data/changelog.ts` and render at `/changelog/`. A weekly Codex project automation reviews meaningful commits, updates the data file, verifies the complete production build, and publishes the result. The GitHub Agentic Workflow in `.github/workflows/update-changelog.md` remains available as a manual fallback once organisation Copilot billing is enabled; its guarded pull request is verified before merging.
+Public release notes live in `src/data/changelog.ts` and render at `/changelog/`.
 
 After editing the agent workflow, refresh its generated lock file with:
 
