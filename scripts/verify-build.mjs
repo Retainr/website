@@ -259,6 +259,12 @@ if (await exists(path.join(dist, "sitemap.xml"))) {
 }
 
 if (await exists(path.join(dist, "llms.txt"))) {
+  const trial = await readFile(path.join(dist, "for-agents/local-trial.txt"), "utf8");
+  const source = await readFile(new URL("../src/data/local-trial.txt", import.meta.url), "utf8");
+  const page = await readFile(path.join(dist, "for-agents/index.html"), "utf8");
+  if (trial !== source || !page.includes(trial.trim()) || !page.includes("<blockquote")) {
+    failures.add("The downloadable setup task, copy button and example report must stay in sync");
+  }
   const llms = await readFile(path.join(dist, "llms.txt"), "utf8");
   const lines = llms.split(/\r?\n/);
   const firstSectionIndex = lines.findIndex((line) => line.startsWith("## "));

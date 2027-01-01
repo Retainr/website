@@ -33,7 +33,7 @@ For new installations use Retainr/retainr-self-hosted. Retainr/self-hosted is th
 ## Install and evaluate Retainr Self-Hosted
 
 ${link("/for-agents/", "Use Retainr with your AI agent", "Task-based starting points for evaluation, deployment and client workflow planning. No Retainr account is needed for self-hosted use.")}
-${link("/for-agents/local-trial.txt", "Local trial task (plain text)", "Set up and verify a disposable local portal from a checked release ZIP, then rehearse a fictional handover.")}
+${link("/for-agents/local-trial.txt", "Local trial task (plain text)", "Set up and verify a disposable local portal from a checked release ZIP, then rehearse a fictional quote, client approval, delivery and maintenance report without a hosted account.")}
 ${externalLink(deploymentSkillUrl, "Retainr deployment skill", "SKILL.md guidance for installing, verifying, backing up and recovering an owner-controlled portal. Read alongside the repository installation guide.")}
 ${link("/self-hosted/", "Self-hosted client handover portal", "Current alpha, worked example, local installation, data ownership and pilot.")}
 ${externalLink("https://retainr.github.io/retainr-self-hosted/", "Booking-page walkthrough", "Read-only example of a client request moving from quote to delivery.")}
