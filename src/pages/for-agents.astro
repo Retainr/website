@@ -1,4 +1,5 @@
 ---
+import trial from "@/data/local-trial.txt?raw";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { deploymentSkillUrl } from "@/data/agents";
 
@@ -11,6 +12,18 @@ const description = "Evaluate Retainr, find the deployment skill, and plan a cli
       <h1>Use Retainr with your AI agent</h1>
       <p>Start with the task you need to complete. These resources help you and your agent evaluate the software, plan an installation, or prepare a client workflow.</p>
 
+      <section class="trial" aria-labelledby="local-trial">
+        <h2 id="local-trial">Try one handover on your computer</h2>
+        <p>Give this task to your coding agent. It will check your setup, start a private portal and show you where to sign in. Use a fictional client for your first quote.</p>
+        <div class="actions">
+          <button class="button" id="copy-trial" type="button" hidden>Copy local setup task</button>
+          <a href="/for-agents/local-trial.txt">Open plain-text task</a>
+        </div>
+        <span id="copy-result" role="status"></span>
+        <details><summary>Read the task first</summary><pre id="trial-text">{trial.trim()}</pre></details>
+      </section>
+      <p>Want to see the result first? <a href="https://retainr.github.io/retainr-self-hosted/">Try the booking-page handover in your browser</a>.</p>
+
       <h2>Choose a starting point</h2>
       <ul>
         <li><strong>Evaluate the product.</strong> Read the <a href="/self-hosted/">client handover example</a> and <a href="/pricing/">pricing and owner costs</a>. Retainr Self-Hosted is MIT-licensed software that runs on your infrastructure with Node.js and SQLite. It does not require a Retainr account or subscription.</li>
@@ -19,11 +32,7 @@ const description = "Evaluate Retainr, find the deployment skill, and plan a cli
         <li><strong>Find a specific resource.</strong> Use <a href="/llms.txt">llms.txt</a> for a text index of product information, guides and tools, or <a href="/changelog/">the changelog</a> for updates.</li>
       </ul>
 
-      <h2>Give your agent a clear first task</h2>
-      <p>For example:</p>
-      <blockquote>
-        <p>Read https://www.retainr.io/for-agents/ and the linked deployment skill. Check whether Retainr Self-Hosted fits my client handover. Explain the trade-offs and propose a local trial with a backup and recovery check. Ask before spending money or changing production. Keep client data and access keys private.</p>
-      </blockquote>
+      <p>Where did setup stop? <a href={repo + "/issues/2"}>Tell me which step was unclear</a>. A step name and your installation method are enough. Keep logs and access keys private.</p>
 
       <h2>Use the right product and installation</h2>
       <p>For new self-hosted handovers, use <a href={repo}>Retainr/retainr-self-hosted</a>. The earlier <code>Retainr/self-hosted</code> project and the original hosted workspace have separate releases and features. Keep existing installations and their data intact.</p>
@@ -31,3 +40,30 @@ const description = "Evaluate Retainr, find the deployment skill, and plan a cli
     </div>
   </article>
 </BaseLayout>
+
+<style>
+  .guide { max-width: 48rem; }
+  .trial { padding: clamp(1rem, 4vw, 2rem); background: #edf8fd; color: #1d2130; border-radius: 1rem; margin-block: 1.75rem; }
+  .trial h2 { margin-top: 0; scroll-margin-top: 7rem; }
+  .trial p { line-height: 1.65; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-block: 1rem; }
+  .trial [hidden] { display: none; }
+  .trial summary { cursor: pointer; }
+  .trial pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
+</style>
+<script>
+  const copy = document.querySelector<HTMLButtonElement>("#copy-trial");
+  const task = document.querySelector("#trial-text");
+  const status = document.querySelector("#copy-result");
+  if (copy && task && status && navigator.clipboard?.writeText) {
+    copy.hidden = false;
+    copy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(task.textContent || "");
+        status.textContent = "Copied. Paste the task into your coding agent.";
+      } catch {
+        status.textContent = "Open the plain-text task to copy it manually.";
+      }
+    });
+  }
+</script>

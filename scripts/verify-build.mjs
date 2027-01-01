@@ -15,6 +15,7 @@ const requiredFiles = [
   "licenses/lucide.txt",
   "llms.txt",
   "for-agents/index.html",
+  "for-agents/local-trial.txt",
   "robots.txt",
   "sitemap.xml",
   "compare/index.html",
@@ -279,7 +280,7 @@ if (await exists(path.join(dist, "llms.txt"))) {
   if (!llms.includes("https://www.retainr.io/") || /https?:\/\/(?:www\.)?retainr\.com/i.test(llms)) {
     failures.add("llms.txt must use the canonical retainr.io domain");
   }
-  for (const route of ["/method/", "/features/", "/pricing/", "/changelog/", "/niches/", "/compare/", "/blog/", "/tools/"]) {
+  for (const route of ["/method/", "/features/", "/pricing/", "/changelog/", "/niches/", "/compare/", "/blog/", "/tools/", "/for-agents/local-trial.txt"]) {
     if (!llms.includes(`](${productionOrigin}${route})`)) {
       failures.add(`llms.txt is missing the canonical route: ${route}`);
     }
