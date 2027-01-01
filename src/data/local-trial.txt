@@ -1,9 +1,22 @@
 Help me try Retainr Self-Hosted on this computer with fictional data.
 
-Use https://github.com/Retainr/retainr-self-hosted/releases. Select the newest published release with a named Retainr ZIP and SHA256SUMS, including prereleases. Download both assets from the same tag into a new private directory. Verify the ZIP against SHA256SUMS before extracting it.
+The free MIT core runs locally without a hosted Retainr account or subscription. Keep any existing hosted workspace separate. Ask before installing system software, spending money, changing DNS or deploying publicly.
+
+Use https://github.com/Retainr/retainr-self-hosted/releases. Select the newest published release with a named Retainr ZIP and SHA256SUMS, including prereleases. Download both assets from the same tag into a new private directory. Verify the ZIP against SHA256SUMS before extracting it. Stop if verification fails. Record the tag and installation method.
 
 Read the extracted README.md and .agents/skills/retainr-self-hosted-deployment/SKILL.md. Check for an existing installation, Node.js 24 or later with SQLite, and an available loopback port. Use a fresh state directory. If Node is unavailable, check whether Docker Compose is already installed and follow the packaged instructions using a separate Compose project and volume.
 
 For Node, run node scripts/check-install.mjs and then node app.mjs from the extracted folder with the same HOST, PORT and RETAINR_STATE. Bind to 127.0.0.1. Verify /health and open the portal locally. Show me the local URL, the owner key file location, and how to stop and restart this trial. Keep keys and cookies out of chat, logs and URLs.
 
-Guide me through one fictional handover. I will sign in privately, create the scope and open the client portal in a separate browser session. Let me request a booking page, quote and approve it, record delivery, and verify the report. Keep existing installations intact. Ask before installing system software, spending money, changing DNS or deploying publicly.
+Guide me through a fictional handover for Harbour Studio. I will enter keys privately and operate both sessions. Keep all data local.
+
+1. As owner, create a handover covering text edits only. In a separate private window, sign in as the client, accept the scope and request a new booking page.
+2. As owner, quote NZD 120 for one booking page with a booking link and a future delivery date. Check the client sees the same amount and scope. I will approve the mock quote as the client. No payment is involved.
+3. As owner, record the start and delivery. Check the client sees the delivered request. Draft the report below with the actual request number and observed status. Mark missing evidence as unverified. Wait for my review before sharing it inside this trial.
+
+Example maintenance report
+Harbour Studio · Request #1
+Booking page delivered with one booking link. The client approved NZD 120 outside the text-edit plan. Payment unverified.
+Next check for the client: try the booking link on a phone.
+
+Record the release, method and pass, fail or untested for local health, client access, approval, delivery and report visibility. Only mark visibility as passed if I share the report locally and the client can open the right request from it. Keep all client records and access details private.

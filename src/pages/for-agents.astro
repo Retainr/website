@@ -3,6 +3,9 @@ import trial from "@/data/local-trial.txt?raw";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { deploymentSkillUrl } from "@/data/agents";
 
+const report = trial.split("Example maintenance report\n")[1]?.split("\n\n")[0];
+if (!report) throw new Error("Missing example maintenance report in local trial");
+
 const repo = "https://github.com/Retainr/retainr-self-hosted";
 const description = "Evaluate Retainr, find the deployment skill, and plan a client handover with your AI agent.";
 ---
@@ -10,11 +13,11 @@ const description = "Evaluate Retainr, find the deployment skill, and plan a cli
   <article class="section">
     <div class="container guide">
       <h1>Use Retainr with your AI agent</h1>
-      <p>Start with the task you need to complete. These resources help you and your agent evaluate the software, plan an installation, or prepare a client workflow.</p>
+      <p>Retainr Self-Hosted runs on your computer with SQLite. The MIT core is free. You can start without a Retainr account or subscription. Your local owner key is separate from the original hosted workspace login.</p>
 
       <section class="trial" aria-labelledby="local-trial">
         <h2 id="local-trial">Try one handover on your computer</h2>
-        <p>Give this task to your coding agent. It will check your setup, start a private portal and show you where to sign in. Use a fictional client for your first quote.</p>
+        <p>Harbour Studio asks for a booking page. Their plan covers text edits. Try quoting the extra work, approving it as the client and recording delivery. Your agent guides you. You keep both sign-ins private.</p>
         <div class="actions">
           <button class="button" id="copy-trial" type="button" hidden>Copy local setup task</button>
           <a href="/for-agents/local-trial.txt">Open plain-text task</a>
@@ -22,6 +25,9 @@ const description = "Evaluate Retainr, find the deployment skill, and plan a cli
         <span id="copy-result" role="status"></span>
         <details><summary>Read the task first</summary><pre id="trial-text">{trial.trim()}</pre></details>
       </section>
+      <h2>What your client could receive</h2>
+      <p>Fictional example. Check the request number and delivery status before sharing your report.</p>
+      <blockquote>{report}</blockquote>
       <p>Want to see the result first? <a href="https://retainr.github.io/retainr-self-hosted/">Try the booking-page handover in your browser</a>.</p>
 
       <h2>Choose a starting point</h2>
@@ -44,6 +50,7 @@ const description = "Evaluate Retainr, find the deployment skill, and plan a cli
 <style>
   .guide { max-width: 48rem; }
   .trial { padding: clamp(1rem, 4vw, 2rem); background: #edf8fd; color: #1d2130; border-radius: 1rem; margin-block: 1.75rem; }
+  .guide blockquote { margin: 1rem 0 2rem; padding: 1rem 1.25rem; border-inline-start: .25rem solid currentColor; white-space: pre-line; line-height: 1.65; }
   .trial h2 { margin-top: 0; scroll-margin-top: 7rem; }
   .trial p { line-height: 1.65; }
   .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-block: 1rem; }
